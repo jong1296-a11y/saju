@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운명의 여덟 글자 · 사주명리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+/* ============ 기본 · 한지 팔레트 ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  /* 한지 */
+  --paper:#f6f1e7;
+  --paper-2:#efe8da;
+  --paper-3:#e9e0cd;
+  --card:#fdfaf3;
+  --card-2:#f8f2e6;
+  --ink:#2a241d;
+  --dim:#6f665a;
+  --faint:#9c9184;
+  --line:#e6dcc9;
+  --line-2:#efe7d7;
+  /* 오크 원목 */
+  --oak:#c9a97c;
+  --oak-2:#b48e5d;
+  --oak-3:#8f6d43;
+  --oak-soft:rgba(180,142,93,.13);
+  /* 수묵 · 흙 */
+  --terra:#c2654a;
+  --terra-2:#b85a43;
+  --terra-soft:rgba(184,90,67,.09);
+  --sage:#4f6f52;
+  --ochre:#c49445;
+  --slate:#787a76;
+  --blue:#4f6d82;
+  /* 묵직한 그린 바탕 (배경 전용 — 카드는 위 한지 팔레트 그대로) */
+  --green:#234034;
+  --green-deep:#1f3a30;
+  --ivory:#f6f1e7;
+  --sage-cream:#c8d8cf;
+  --sage-dim:#b5c8bd;
+  --gold:#ead2a8;
+  /* 기존 변수 호환 */
+  --bg:#f6f1e7;
+  --bg-2:#efe8da;
+  --accent:#8f6d43;
+  --accent-2:#7a5a35;
+  --accent-soft:rgba(180,142,93,.14);
+  --alt:#5f6f66;
+  --alt-soft:rgba(95,111,102,.10);
+  --char:#2a241d;
+  --r:20px;
+  --e-mok:#4f6f52;
+  --e-hwa:#c2654a;
+  --e-to:#c49445;
+  --e-geum:#787a76;
+  --e-su:#4f6d82;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --hanja:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --serif:var(--sans);
+  /* 한지 섬유·결 */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.16'/%3E%3C/svg%3E");
+  --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='q'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23q)' opacity='0.09'/%3E%3C/svg%3E");
+  --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='fb'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.85' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23fb)' opacity='0.17'/%3E%3C/svg%3E");
+  --wood:repeating-linear-gradient(93deg,rgba(114,84,50,.30) 0 1px,rgba(255,255,255,0) 1px 6px,rgba(160,124,80,.18) 6px 7px,rgba(255,255,255,0) 7px 13px);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  word-break:keep-all;overflow-wrap:break-word;
+  background:#1a2f27;
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:'tnum' 0;
+}
+/* 그린 바탕: 위는 묵직하게, 카드 뒤쪽만 은은히 밝아지는 세이지 그라데이션 */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(520px 380px at 108% 0%, rgba(201,169,124,.035), transparent 60%),
+    radial-gradient(620px 460px at -8% 58%, rgba(194,101,74,.04), transparent 62%),
+    radial-gradient(820px 560px at 106% 96%, rgba(120,158,134,.05), transparent 66%),
+    linear-gradient(176deg,#1f3a30 0%,#213d32 34%,#244035 62%,#213b31 82%,#1a2f27 100%);
+}
+/* 한지 섬유 결 (그린 위에서도 촉감이 살도록 소프트라이트) */
+body::after{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:var(--grain),var(--fiber);
+  background-size:220px 220px,320px 320px;
+  background-repeat:repeat,repeat;
+  opacity:.42;mix-blend-mode:soft-light;
+}
+::selection{background:rgba(194,101,74,.18);color:#2a241d}
+
+/* 원목 상단 띠 */
+.woodbar{
+  position:fixed;left:0;right:0;top:0;height:6px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,#8a6740 0%,#ab8659 18%,#9c7850 42%,#8a6a44 62%,#9c7850 82%,#7d5e39 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 12px -5px rgba(10,22,16,.65);
+}
+.woodbar::after{content:'';position:absolute;inset:0;background:var(--wood);opacity:.7}
+
+/* ============ 레이아웃 ============ */
+.wrap{width:100%;max-width:780px;margin:0 auto;padding:24px 16px calc(74px + env(safe-area-inset-bottom));position:relative}
+
+/* ============ 히어로 ============ */
+header.hero{padding:18px 0 20px;position:relative}
+.hero-inner{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,25vw,190px);
+  gap:10px;align-items:start;
+}
+.hero-copy{min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
+  font-size:10.5px;letter-spacing:.26em;color:var(--gold);
+  font-weight:600;text-transform:uppercase;
+}
+.seal{
+  width:26px;height:26px;flex:0 0 auto;border-radius:8px;
+  display:grid;place-items:center;
+  background:linear-gradient(155deg,#bd6146,#a9503b);
+  color:#fbf2e3;font-family:var(--hanja);font-size:14px;font-weight:600;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.30), 0 6px 12px -8px rgba(150,66,45,.85);
+  letter-spacing:0;
+}
+h1{
+  font-family:var(--sans);font-weight:700;margin:0;
+  font-size:clamp(21px,6.4vw,34px);line-height:1.42;letter-spacing:-.035em;
+  color:var(--ivory);
+  text-shadow:0 1px 2px rgba(6,16,11,.30), 0 0 24px rgba(6,16,11,.18);
+}
+h1 .terra{color:#ecd0a4}
+.lede{margin:12px 0 0;max-width:410px;font-size:12.5px;color:var(--sage-cream);line-height:1.8;text-shadow:0 1px 2px rgba(6,16,11,.22)}
+.hero-art{justify-self:end;align-self:start;display:flex;justify-content:flex-end;max-width:100%;opacity:.97;pointer-events:none}
+.hero-art svg{display:block;height:clamp(158px,41vw,248px);width:auto;max-width:100%}
+.hero-rule{
+  height:1px;margin:18px 0 0;
+  background:linear-gradient(90deg,rgba(214,180,132,0),rgba(214,180,132,.62) 12%,rgba(214,180,132,.30) 60%,rgba(214,180,132,0));
+}
+
+/* ============ 탭 · 편집형 밑줄 ============ */
+.tabs{
+  position:sticky;top:0;z-index:30;display:flex;gap:0;
+  margin:0 0 16px;padding:2px 0 0;
+  background:transparent;
+  border-bottom:1px solid rgba(201,169,124,.36);
+  transition:background-color .25s ease, box-shadow .25s ease;
+}
+.tabs.stuck{
+  background-image:var(--grain),linear-gradient(180deg,rgba(41,72,58,.985) 0%,rgba(35,64,52,.975) 100%);
+  background-size:200px 200px,auto;
+  box-shadow:0 14px 22px -20px rgba(4,12,8,.85);
+}
+.tab{
+  flex:1 1 0;min-width:0;position:relative;
+  appearance:none;border:0;background:transparent;
+  color:var(--sage-dim);font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:12px 2px 11px;cursor:pointer;white-space:nowrap;
+  letter-spacing:-.01em;transition:color .25s;
+}
+.tab.on{color:#eef4ef;font-weight:700}
+.tab.on::after{
+  content:'';position:absolute;left:16%;right:16%;bottom:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(214,168,110,0),#d9a163 22%,#c98f52 78%,rgba(201,169,124,0));
+  box-shadow:0 1px 8px -2px rgba(217,161,99,.75);
+}
+.tab:not(.on):hover{color:#eef4ef}
+.tab .t-ico{display:none}
+
+/* ============ 패널/카드 ============ */
+#out-saju,#out-today,#out-gh{scroll-margin-top:64px}
+.panel{display:none;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.card{
+  position:relative;border-radius:var(--r);
+  background-color:#fdf9f0;
+  background-image:var(--grain-soft),linear-gradient(180deg,#fffdf7 0%,#fdf8ee 56%,#faf4e5 100%);
+  background-size:170px 170px,auto;
+  border:1px solid rgba(201,169,124,.40);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 22px 34px -26px rgba(6,16,11,.62), 0 4px 10px -7px rgba(6,16,11,.30);
+  padding:20px;margin-bottom:14px;
+  overflow:hidden;
+}
+.card.tight{padding:16px}
+.card-title{
+  display:flex;align-items:center;gap:8px;margin:0 0 4px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:var(--ink);
+}
+.card-title .dot{
+  width:6px;height:6px;border-radius:1.5px;background:var(--terra);
+  transform:rotate(45deg);box-shadow:none;flex:0 0 auto;
+}
+.card-sub{margin:0 0 16px;font-size:11.5px;color:var(--faint);letter-spacing:-.005em}
+.divider{height:1px;background:linear-gradient(90deg,rgba(180,142,93,0),rgba(180,142,93,.34),rgba(180,142,93,0));margin:18px 0}
+
+/* ============ 폼 ============ */
+.seg{
+  display:inline-flex;padding:3px;border-radius:12px;
+  background:#f5eddd;border:1px solid rgba(180,142,93,.28);gap:2px;
+}
+.seg button{
+  appearance:none;border:0;background:transparent;color:var(--dim);
+  font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9px;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.seg button.on{
+  background:#fffcf4;color:#a9553c;
+  box-shadow:0 1px 2px rgba(110,82,48,.14), inset 0 0 0 1px rgba(180,142,93,.34);
+}
+.seg.tiny button{padding:6px 12px;font-size:12px}
+.form-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.fields.with-leap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>span{font-size:10px;color:var(--faint);letter-spacing:.08em;padding-left:3px}
+select,input[type=text]{
+  width:100%;appearance:none;-webkit-appearance:none;
+  background:#fdf8ee;border:1px solid rgba(180,142,93,.30);border-radius:11px;
+  color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;
+  padding:11px 26px 11px 10px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a08a6c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center;
+  font-variant-numeric:tabular-nums;
+}
+select:focus,input:focus{outline:none;border-color:rgba(184,90,67,.55);background:#fffdf7;box-shadow:0 0 0 3px rgba(194,101,74,.11)}
+select:disabled{opacity:.45}
+.check-field{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  background:#fdf8ee;border:1px dashed rgba(180,142,93,.45);border-radius:11px;
+  font-size:12px;color:var(--dim);cursor:pointer;user-select:none;padding:11px 6px;
+}
+.check-field.show{display:flex}
+.check-field input{accent-color:var(--terra);width:14px;height:14px;margin:0}
+.switch{display:flex;align-items:center;gap:9px;margin:12px 0 2px;font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .track{
+  width:38px;height:22px;border-radius:20px;background:#efe6d4;
+  border:1px solid rgba(180,142,93,.35);position:relative;transition:.25s;flex:0 0 auto;
+}
+.switch .track::after{
+  content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+  background:#c3b39a;transition:.25s;
+}
+.switch input:checked+.track{background:linear-gradient(180deg,#b96249,#a9503b);border-color:#a9503b}
+.switch input:checked+.track::after{left:18px;background:#fffaf0}
+.err{color:#a33a2c;font-size:12px;margin:10px 2px 0;min-height:0;display:none}
+.err.show{display:block}
+.btn{
+  width:100%;appearance:none;border:0;border-radius:13px;padding:15px 18px;
+  font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  cursor:pointer;transition:transform .16s,box-shadow .25s,background .25s;margin-top:14px;
+}
+.btn.primary{
+  color:#fdf6e9;
+  background:linear-gradient(165deg,#bb6a4f 0%,#a5533e 62%,#954836 100%);
+  border:1px solid rgba(120,60,42,.30);
+  box-shadow:0 14px 26px -18px rgba(140,68,45,.75), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn.secondary{
+  color:var(--ink);background:#fbf5e8;border:1px solid rgba(180,142,93,.40);font-weight:600;font-size:13px;
+  margin-top:0;box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary:hover{background:linear-gradient(165deg,#c07256 0%,#a9573f 62%,#9b4c39 100%)}
+.btn.secondary:hover{background:#f7efdf}
+.presets{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.presets .lbl{flex:0 0 100%;font-size:10px;color:var(--faint);letter-spacing:.08em;margin:0 0 1px}
+.chip{
+  appearance:none;font-family:inherit;cursor:pointer;
+  background:#fbf5e8;border:1px solid rgba(180,142,93,.32);border-radius:999px;
+  color:var(--dim);font-size:11px;font-weight:600;padding:6px 11px;transition:.2s;
+}
+.chip:hover{color:#a9553c;border-color:rgba(184,90,67,.45);background:#fdf6ea}
+
+/* ============ 사주 결과 ============ */
+.metaline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--dim);margin-bottom:14px;line-height:1.5}
+.metaline b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.tagpill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  background:rgba(201,169,124,.22);color:#7d5c34;border:1px solid rgba(180,142,93,.38);
+}
+.tagpill.lav{background:rgba(95,111,102,.09);color:#4d5c53;border-color:rgba(95,111,102,.24)}
+
+/* 사주 원국 */
+.pillars{
+  display:grid;grid-template-columns:42px repeat(4,minmax(0,1fr));
+  border-radius:16px;overflow:hidden;border:1px solid rgba(180,142,93,.30);
+  background:#fdf8ee;
+}
+.pillar{display:contents}
+.p-head,.p-row-label{
+  font-size:10px;color:var(--faint);letter-spacing:.08em;text-align:center;
+  display:flex;align-items:center;justify-content:center;
+}
+.p-head{
+  padding:11px 2px 9px;font-size:11px;font-weight:700;color:#7b7060;letter-spacing:.04em;
+  background:linear-gradient(180deg,#f7f0e1,#f4ecdb);border-bottom:1px solid rgba(180,142,93,.26);
+}
+.p-head.day{
+  color:#9a5540;background:linear-gradient(180deg,rgba(201,169,124,.26),rgba(201,169,124,.13));
+  border-left:1px solid rgba(180,142,93,.60);border-right:1px solid rgba(180,142,93,.60);
+  border-top:1px solid rgba(180,142,93,.60);border-radius:9px 9px 0 0;
+}
+.cell{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:7px 2px;border-bottom:1px solid rgba(180,142,93,.16);min-width:0;
+}
+.cell.god{font-size:10.5px;font-weight:700;letter-spacing:-.01em;padding:6px 2px;height:44px;gap:1px;line-height:1.2}
+.cell.god .g1{font-size:10.5px;font-weight:700;color:#4f473c}
+.cell.god .g2{font-size:9px;font-weight:600;color:var(--faint)}
+.cell.god .g1.dm{color:#9a5540}
+.cell.stem,.cell.branch{height:56px;gap:1px}
+.cell .hanja{font-family:var(--hanja);font-size:24px;line-height:1.15;font-weight:500;letter-spacing:0}
+.cell .ko{font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.cell.element{height:28px;flex-direction:row;gap:5px;align-items:center;justify-content:center}
+.cell.hidden{height:24px;font-size:9.5px;color:var(--faint);letter-spacing:.12em;font-family:var(--hanja)}
+.p-row-label{border-right:1px solid rgba(180,142,93,.18);background:rgba(247,240,225,.7);border-bottom:1px solid rgba(180,142,93,.16);font-size:9.5px;line-height:1.25;padding:4px 1px;flex-direction:column;color:#a2977f}
+.col-day{
+  background:linear-gradient(180deg,rgba(201,169,124,.12),rgba(201,169,124,.05));
+  border-left:1px solid rgba(180,142,93,.46);
+  border-right:1px solid rgba(180,142,93,.46);
+}
+.cell.hidden.col-day{border-bottom:1px solid rgba(180,142,93,.55);border-radius:0 0 9px 9px}
+.el-tag{font-size:10px;font-weight:700;letter-spacing:.02em;opacity:.95}
+.big-unknown{font-family:var(--hanja);font-size:20px;color:var(--faint)}
+
+/* 일간 카드 */
+.dm-card{padding-top:20px}
+.dm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,40%);gap:10px;align-items:start}
+.dm-head .card-sub{margin-bottom:0;line-height:1.6}
+.dm-art{justify-self:end;width:100%;max-width:230px;opacity:.95;pointer-events:none;margin-top:-2px}
+.dm-art svg{display:block;width:100%;height:auto}
+.dm{display:flex;gap:16px;align-items:flex-start;position:relative;z-index:1;margin-top:14px}
+.dm-orb{
+  flex:0 0 auto;width:74px;height:74px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  font-family:var(--hanja);font-size:30px;line-height:1;
+  background:radial-gradient(circle at 32% 26%,#fffdf6,#f8f2e4 56%,#eee5d2);
+  border:1px solid rgba(143,109,67,.28);
+  box-shadow:0 12px 24px -18px rgba(110,82,48,.55), inset 0 1px 0 #fffdf7;
+}
+.dm-orb::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid currentColor;opacity:.18;
+}
+.dm-body{min-width:0;flex:1}
+.dm-kicker{font-size:10px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin:0 0 3px}
+.dm-name{font-family:var(--sans);font-size:20px;margin:0 0 2px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.dm-tag{font-size:12px;color:var(--dim);margin:0}
+.dm-desc{font-size:13px;line-height:1.85;color:#4a443b;margin:14px 0 0;position:relative;z-index:1}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;position:relative;z-index:1}
+.kw span{
+  font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;
+  background:#faf3e4;border:1px solid rgba(180,142,93,.30);color:#5d5346;
+}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px;position:relative;z-index:1}
+.mini{
+  border-radius:13px;padding:12px 13px;background:rgba(250,244,230,.72);border:1px solid rgba(180,142,93,.24);
+}
+.mini h4{margin:0 0 4px;font-size:11px;letter-spacing:.06em;color:#8a6134;font-weight:700}
+.mini p{margin:0;font-size:12.5px;line-height:1.7;color:#4e473d}
+
+/* 오행 차트 */
+.el-wrap{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;align-items:center}
+.donut{display:grid;place-items:center;position:relative;margin:0 auto}
+.donut svg{transform:rotate(-90deg);display:block;width:112px;height:112px}
+.donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .center small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--faint)}
+.donut .center b{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.bars{display:flex;flex-direction:column;gap:9px;min-width:0}
+.bar-row{display:grid;grid-template-columns:44px 1fr 32px;gap:6px;align-items:center;font-size:11px}
+.bar-row .nm{display:flex;align-items:center;gap:5px;color:#4e473d;font-weight:600;white-space:nowrap}
+.bar-row .nm i{font-style:normal;font-family:var(--hanja);font-size:11px;opacity:.9}
+.bar-row .track{height:7px;border-radius:99px;background:#efe6d4;overflow:hidden;box-shadow:inset 0 1px 1px rgba(120,90,55,.06)}
+.bar-row .fill{height:100%;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:none}
+.bar-row .pct{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:11px}
+.el-note{
+  font-size:12px;color:var(--dim);line-height:1.8;margin:14px 0 0;padding:12px 13px;
+  border-radius:12px;background:rgba(201,169,124,.10);
+  border:1px solid rgba(180,142,93,.20);border-left:2px solid rgba(180,142,93,.55);
+}
+.el-note b{color:var(--ink);font-weight:700}
+
+/* 강약 */
+.strength{margin-top:6px}
+.strength .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.strength .head span{font-size:11.5px;color:var(--faint)}
+.strength .head b{font-size:13px;color:var(--ink);font-family:var(--sans);font-weight:700}
+.strength .track{height:8px;border-radius:99px;background:#efe6d4;overflow:hidden;position:relative}
+.strength .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7e8f84,#a58a63 55%,#b9694c);box-shadow:none;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.strength p{font-size:12px;color:var(--dim);margin:9px 0 0;line-height:1.75}
+
+/* 십신 칩 */
+.gods{display:flex;flex-wrap:wrap;gap:7px}
+.god-chip{
+  display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px;border-radius:10px;
+  background:rgba(250,244,230,.8);border:1px solid rgba(180,142,93,.26);font-size:11.5px;color:#4e473d;
+}
+.god-chip b{font-weight:700;color:var(--ink)}
+.god-chip small{font-family:var(--hanja);opacity:.55;font-size:10px}
+.god-chip.zero{opacity:.42}
+
+/* ============ 오늘의 운세 ============ */
+.today-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.today-date{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.today-ganji{
+  display:flex;align-items:center;gap:10px;margin-top:12px;padding:13px 14px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(201,169,124,.16),rgba(194,101,74,.07));
+  border:1px solid rgba(180,142,93,.26);
+}
+.today-ganji .hj{font-family:var(--hanja);font-size:25px;line-height:1;letter-spacing:.06em}
+.today-ganji .tx{font-size:11.5px;color:var(--dim);line-height:1.5}
+.today-ganji .tx b{color:var(--ink);display:block;font-size:12.5px;margin-bottom:1px}
+.score-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.gauge{position:relative;width:132px;height:132px;flex:0 0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.gauge .in b{font-size:33px;font-weight:700;font-family:var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.gauge .in small{display:block;font-size:10px;letter-spacing:.16em;color:var(--faint);margin-top:3px}
+.score-txt{flex:1 1 160px;min-width:0}
+.score-txt .grade{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;word-break:keep-all;line-height:1.4;color:var(--ink)}
+.score-txt p{font-size:12.5px;color:var(--dim);margin:0;line-height:1.8}
+.sub-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.sub{
+  text-align:center;padding:11px 6px;border-radius:12px;background:rgba(250,244,230,.72);
+  border:1px solid rgba(180,142,93,.22);
+}
+.sub .n{font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+.sub .v{font-family:var(--sans);font-size:18px;font-weight:700;margin-top:2px;letter-spacing:-.02em;color:#8f4f39}
+.sub .v i{font-style:normal;font-size:10px;font-weight:500;color:var(--faint);margin-left:1px}
+.lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.lucky .it{padding:12px 10px;border-radius:12px;background:rgba(250,244,230,.72);border:1px solid rgba(180,142,93,.22);text-align:center;min-width:0}
+.lucky .it .n{font-size:10px;color:var(--faint);letter-spacing:.06em}
+.lucky .it .v{font-size:12.5px;font-weight:700;margin-top:4px;color:var(--ink);line-height:1.35;word-break:keep-all}
+.swatch{width:20px;height:20px;border-radius:50%;margin:6px auto 0;box-shadow:inset 0 0 0 1px rgba(60,48,32,.10)}
+.advice-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.advice-list li{
+  display:flex;gap:9px;font-size:12.5px;line-height:1.7;color:#4b453c;
+  padding:11px 12px;border-radius:12px;background:rgba(250,244,230,.7);border:1px solid rgba(180,142,93,.20);
+}
+.advice-list li .b{flex:0 0 auto;width:6px;height:6px;border-radius:50%;margin-top:7px;background:var(--oak-2)}
+
+/* ============ 궁합 ============ */
+.two-col{display:grid;grid-template-columns:1fr;gap:12px}
+.person-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.person-head .avatar{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;
+  background:rgba(201,169,124,.26);color:#8a6134;border:1px solid rgba(180,142,93,.42);
+}
+.person-head .avatar.lav{background:rgba(95,111,102,.12);color:#4d5c53;border-color:rgba(95,111,102,.30)}
+.person-head b{font-size:12.5px}
+.cmp{display:grid;grid-template-columns:1fr 56px 1fr;gap:6px;align-items:center;margin-top:6px}
+.cmp .side{text-align:center;min-width:0}
+.cmp .side .hj{font-family:var(--hanja);font-size:28px;line-height:1.1}
+.cmp .side .ko{font-size:10.5px;color:var(--faint)}
+.cmp .mid{text-align:center;font-size:10px;color:#9a5540;line-height:1.3;font-weight:700}
+.rel-badge{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(201,169,124,.22);color:#7d5c34;border:1px solid rgba(180,142,93,.36)}
+.rel-badge.bad{background:rgba(184,90,67,.09);color:#a9462f;border-color:rgba(184,90,67,.26)}
+.pair-bars{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+.duo{display:grid;grid-template-columns:1fr 44px 1fr;gap:6px;align-items:center;max-width:420px;margin:0 auto}
+.pair-bars .pl{font-size:11px;color:var(--faint);margin-bottom:7px;display:flex;justify-content:space-between}
+
+/* ============ 공통 ============ */
+.empty{text-align:center;padding:34px 18px 30px}
+.empty .ico{font-size:28px;opacity:.8;display:block;margin-bottom:10px}
+.empty p{font-size:12.5px;color:var(--dim);margin:0 0 16px;line-height:1.8}
+.empty .btn{max-width:240px;margin:0 auto}
+.foot{text-align:center;font-size:11px;color:#bccfc2;line-height:1.9;padding:24px 8px 0}
+.foot b{color:#e8d7b9;font-weight:600}
+.foot-seal{
+  display:grid;place-items:center;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;
+  background:linear-gradient(155deg,#bd6146,#a9503b);color:#fbf2e3;
+  font-family:var(--hanja);font-size:16px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 8px 16px -12px rgba(150,66,45,.9);
+}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#fefbf4;border:1px solid rgba(180,142,93,.38);color:var(--ink);
+  padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:600;
+  box-shadow:0 18px 40px -22px rgba(110,82,48,.55);opacity:0;pointer-events:none;transition:.35s;z-index:99;
+  backdrop-filter:blur(12px);white-space:nowrap;max-width:calc(100vw - 40px);overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.row-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid2>.card{margin-bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.br-m{display:inline}
+
+/* 데스크톱 결과 그리드 */
+@media (min-width:1000px){
+  .gh-top{display:grid;grid-template-columns:1fr 1.18fr;gap:14px;align-items:start}
+  .gh-top>.card{margin-bottom:0}
+}
+@media (min-width:1000px){
+  .today-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:14px;align-items:start}
+  .today-grid>.card{margin-bottom:0}
+  .today-grid>.card:first-child{grid-column:1/-1}
+  .gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .gh-grid>.card{margin-bottom:0}
+  .gh-grid>.card.span-2{grid-column:1/-1}
+}
+
+/* ============ 반응형 ============ */
+@media (min-width:600px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .card{padding:24px}
+  .mini-grid{grid-template-columns:repeat(3,1fr)}
+  .el-wrap{grid-template-columns:172px minmax(0,1fr);gap:16px}
+  .donut svg{width:128px;height:128px}
+  .donut .center small{font-size:9px;letter-spacing:.16em}
+  .donut .center b{font-size:17px}
+  .bars{gap:11px}
+  .bar-row{grid-template-columns:52px 1fr 40px;gap:9px;font-size:11.5px}
+  .bar-row .nm i{font-size:12px}
+  .two-col{grid-template-columns:1fr 1fr}
+  .pillars{grid-template-columns:54px repeat(4,minmax(0,1fr))}
+  .cell .hanja{font-size:26px}
+  header.hero{padding-top:24px}
+  .hero-inner{grid-template-columns:minmax(0,1fr) 200px;gap:16px}
+  .br-m{display:none}
+  .tab{font-size:13px}
+}
+@media (min-width:900px){
+  .pair-bars{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (min-width:1000px){
+  body{background:#172a21}
+  body::before{
+    background:
+      radial-gradient(900px 620px at 50% -10%, rgba(126,168,142,.07) 0%, rgba(126,168,142,0) 62%),
+      radial-gradient(760px 520px at 6% 8%, rgba(201,169,124,.06), transparent 66%),
+      radial-gradient(860px 640px at 96% 10%, rgba(196,148,69,.045), transparent 64%),
+      radial-gradient(800px 600px at 10% 98%, rgba(120,158,134,.07), transparent 66%),
+      linear-gradient(172deg,#0e1a14 0%,#13231b 46%,#172a21 100%);
+  }
+  .woodbar{display:none}
+  .wrap{
+    max-width:940px;margin:34px auto 46px;padding:38px 44px 48px;border-radius:26px;
+    background:linear-gradient(180deg,#1d382e 0%,#1c372d 38%,#203c32 64%,#192f27 100%);
+    background-image:var(--grain-soft),linear-gradient(180deg,#1d382e 0%,#1c372d 38%,#203c32 64%,#192f27 100%);
+    background-size:180px 180px,auto;
+    border:1px solid rgba(201,169,124,.42);
+    box-shadow:
+      0 0 0 1px rgba(214,180,132,.10) inset,
+      0 1px 0 rgba(255,255,255,.10) inset,
+      0 0 0 9px rgba(201,169,124,.10),
+      0 0 0 10px rgba(143,109,67,.30),
+      0 40px 70px -40px rgba(3,10,7,.80),
+      0 70px 130px -70px rgba(3,10,7,.70);
+  }
+  .tabs{top:10px}
+  .tabs.stuck{background-image:var(--grain),linear-gradient(180deg,rgba(39,70,56,.985),rgba(33,60,49,.975))}
+  .grid2{grid-template-columns:1.04fr .96fr;align-items:start}
+  .grid2 .mini-grid{grid-template-columns:1fr}
+  .hero-inner{grid-template-columns:minmax(0,1fr) 236px;gap:26px}
+  .cell .hanja{font-size:28px}
+  .cell.stem,.cell.branch{height:62px}
+  h1{font-size:36px}
+  .ledegrp{max-width:460px}
+  .dm-art{max-width:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+@media (max-width:359px){
+  .card{padding:16px}
+  .fields{gap:6px}
+  select,input[type=text]{font-size:12px;padding-right:18px;padding-left:8px;background-position:right 6px center;background-size:10px 7px}
+  .seg button{padding:7px 12px}
+  .chip{font-size:10.5px;padding:6px 9px}
+  .bar-row{grid-template-columns:40px 1fr 28px;gap:5px}
+  .el-wrap{grid-template-columns:100px minmax(0,1fr);gap:8px}
+  .donut svg{width:96px;height:96px}
+  .donut .center small{display:none}
+  .donut .center b{font-size:14px}
+  h1{font-size:20px}
+  .hero-art{max-width:92px}
+}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f3a2e">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
+<body>
+
+<div class="woodbar" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="seal" aria-hidden="true">命</span>사주 · 命理</p>
+        <h1>오늘의 당신,<br><span class="terra">어떤 기운이<br class="br-m">흐르고 있나요?</span></h1>
+        <p class="lede">태어난 여덟 글자로 나를 이해하고,<br>오늘 흐르는 기운과 우리 사이의 결을 읽습니다.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="56 32 100 208" role="presentation">
+          <defs>
+            <linearGradient id="vaseG" x1="0" y1="0" x2=".95" y2="1">
+              <stop offset="0" stop-color="#f8efdb"/><stop offset=".45" stop-color="#ecdcc0"/><stop offset="1" stop-color="#cdb693"/>
+            </linearGradient>
+            <linearGradient id="leafG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a6c497"/><stop offset="1" stop-color="#789c6f"/>
+            </linearGradient>
+            <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#8fbd9c" stop-opacity=".30"/>
+              <stop offset=".62" stop-color="#8fbd9c" stop-opacity=".10"/>
+              <stop offset="1" stop-color="#8fbd9c" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="104" cy="140" rx="48" ry="92" fill="url(#glowG)"/>
+          <ellipse cx="104" cy="233" rx="42" ry="5" fill="#e6d6b2" opacity=".16"/>
+          <path d="M59 233h90" stroke="#d8bd95" stroke-width=".8" opacity=".30"/>
+          <g fill="none" stroke="#c9a97c" stroke-linecap="round" opacity=".92">
+            <path d="M104 150C101 126 103 106 97 86C93 71 88 62 82 52" stroke-width="2"/>
+            <path d="M99 118C110 108 120 100 130 90" stroke-width="1.5"/>
+            <path d="M100 134C89 126 81 118 72 107" stroke-width="1.4"/>
+            <path d="M98 98C106 90 110 82 114 72" stroke-width="1.1"/>
+            <path d="M128 92C134 86 138 78 140 70" stroke-width="1"/>
+            <path d="M96 74C92 66 92 60 94 54" stroke-width=".9"/>
+          </g>
+          <g fill="url(#leafG)">
+            <ellipse cx="80" cy="50" rx="10" ry="4.6" transform="rotate(-38 80 50)" opacity=".92"/>
+            <ellipse cx="96" cy="64" rx="9" ry="4.2" transform="rotate(-24 96 64)" opacity=".78"/>
+            <ellipse cx="131" cy="88" rx="10" ry="4.6" transform="rotate(-24 131 88)" opacity=".9"/>
+            <ellipse cx="141" cy="68" rx="8.5" ry="4" transform="rotate(-62 141 68)" opacity=".74"/>
+            <ellipse cx="71" cy="105" rx="9.5" ry="4.3" transform="rotate(-16 71 105)" opacity=".86"/>
+            <ellipse cx="113" cy="70" rx="8" ry="3.7" transform="rotate(-54 113 70)" opacity=".68"/>
+            <ellipse cx="101" cy="88" rx="7.5" ry="3.4" transform="rotate(-6 101 88)" opacity=".6"/>
+            <ellipse cx="94" cy="53" rx="6.5" ry="3" transform="rotate(-78 94 53)" opacity=".72"/>
+          </g>
+          <g fill="#93b585" opacity=".55">
+            <ellipse cx="119" cy="101" rx="7.2" ry="3.2" transform="rotate(-34 119 101)"/>
+            <ellipse cx="86" cy="119" rx="6.8" ry="3" transform="rotate(12 86 119)"/>
+          </g>
+          <path d="M90 152C90 161 83 167 78 177C70 191 71 210 79 219C85 226 95 230 104 230C113 230 123 226 129 219C137 210 138 191 130 177C125 167 118 161 118 152Z" fill="url(#vaseG)" stroke="#c9a97c" stroke-width=".7" stroke-opacity=".55"/>
+          <path d="M88 178C92 188 93 202 91 213" stroke="#bfa57e" stroke-width=".9" fill="none" opacity=".5"/>
+          <ellipse cx="104" cy="152" rx="14" ry="4.4" fill="#f4e9d2" stroke="#c9a97c" stroke-width="1"/>
+          <ellipse cx="104" cy="152.6" rx="9" ry="2.4" fill="#cbb693" opacity=".45"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="사주 메뉴">
+    <button class="tab on" role="tab" aria-selected="true" data-tab="saju">내 사주팔자</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="today">오늘의 운세</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="gunghap">궁합 보기</button>
+  </nav>
+
+  <!-- ============ TAB 1 ============ -->
+  <section class="panel on" id="panel-saju" role="tabpanel">
+    <form class="card" id="form-saju" novalidate>
+      <div class="form-top">
+        <div class="seg" data-seg="cal" role="group" aria-label="달력 종류">
+          <button type="button" class="on" data-val="solar">양력</button>
+          <button type="button" data-val="lunar">음력</button>
+        </div>
+        <div class="seg tiny" data-seg="gender" role="group" aria-label="성별">
+          <button type="button" data-val="female">여</button>
+          <button type="button" class="on" data-val="male">남</button>
+        </div>
+      </div>
+
+      <div class="fields">
+        <label class="field"><span>년</span><select id="f-year" aria-label="출생 연도"></select></label>
+        <label class="field"><span>월</span><select id="f-month" aria-label="출생 월"></select></label>
+        <label class="field"><span>일</span><select id="f-day" aria-label="출생 일"></select></label>
+        <label class="check-field" id="leap-wrap">
+          <input type="checkbox" id="f-leap"><span>윤달</span>
+        </label>
+      </div>
+
+      <div class="fields three" id="time-fields">
+        <label class="field"><span>시</span><select id="f-hour" aria-label="출생 시"></select></label>
+        <label class="field"><span>분</span><select id="f-minute" aria-label="출생 분"></select></label>
+        <label class="field"><span>자시 기준</span>
+          <select id="f-jasi" aria-label="자시 기준">
+            <option value="ya">야자시</option>
+            <option value="jo">조자시</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="f-unknown">
+        <span class="track" aria-hidden="true"></span>
+        <span>출생 시간을 몰라요 <em style="font-style:normal;color:#948e85">(시주 제외)</em></span>
+      </label>
+
+      <p class="err" id="err-saju" role="alert"></p>
+      <button class="btn primary" type="submit">내 사주 보기</button>
+
+      <div class="presets">
+        <span class="lbl">예시로 바로 보기</span>
+        <button type="button" class="chip" data-preset="a">1995.03.21 07:30 · 여</button>
+        <button type="button" class="chip" data-preset="b">1988.11.02 14:20 · 남</button>
+        <button type="button" class="chip" data-preset="c">2001.07.07 · 시간모름</button>
+      </div>
+    </form>
+
+    <div id="out-saju"></div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section class="panel" id="panel-today" role="tabpanel">
+    <div id="out-today"></div>
+  </section>
+
+  <!-- ============ TAB 3 ============ -->
+  <section class="panel" id="panel-gunghap" role="tabpanel">
+    <div class="gh-top">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>나의 사주</div>
+      <p class="card-sub" id="me-summary">아직 사주를 보지 않았어요.</p>
+      <div id="me-slot"></div>
+    </div>
+
+    <form class="card" id="form-gh" novalidate>
+      <div class="card-title"><span class="dot" style="background:var(--alt)"></span>상대방 사주</div>
+      <div class="form-top">
+        <div class="seg" data-seg="cal2" role="group" aria-label="달력 종류">
+          <button type="button" class="on" data-val="solar">양력</button>
+          <button type="button" data-val="lunar">음력</button>
+        </div>
+        <div class="seg tiny" data-seg="gender2" role="group" aria-label="성별">
+          <button type="button" data-val="female">여</button>
+          <button type="button" class="on" data-val="male">남</button>
+        </div>
+      </div>
+      <div class="fields">
+        <label class="field"><span>년</span><select id="g-year" aria-label="상대 출생 연도"></select></label>
+        <label class="field"><span>월</span><select id="g-month" aria-label="상대 출생 월"></select></label>
+        <label class="field"><span>일</span><select id="g-day" aria-label="상대 출생 일"></select></label>
+        <label class="check-field" id="leap-wrap2">
+          <input type="checkbox" id="g-leap"><span>윤달</span>
+        </label>
+      </div>
+      <div class="fields three" id="time-fields2">
+        <label class="field"><span>시</span><select id="g-hour" aria-label="상대 출생 시"></select></label>
+        <label class="field"><span>분</span><select id="g-minute" aria-label="상대 출생 분"></select></label>
+        <label class="field"><span>&nbsp;</span>
+          <select id="g-jasi" aria-label="자시 기준">
+            <option value="ya">야자시</option>
+            <option value="jo">조자시</option>
+          </select>
+        </label>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="g-unknown">
+        <span class="track" aria-hidden="true"></span>
+        <span>상대방 출생 시간을 몰라요</span>
+      </label>
+      <p class="err" id="err-gh" role="alert"></p>
+      <button class="btn primary" type="submit">궁합 보기</button>
+    </form>
+    </div>
+
+    <div id="out-gh"></div>
+  </section>
+
+  <p class="foot">
+    <span class="foot-seal" aria-hidden="true">余</span>
+    <b>운명의 여덟 글자</b> · 만세력 계산은 태양 황경과 음양력 테이블에 기반합니다.<br>
+    절입 시각은 태양 황경으로 초 단위까지 계산해 분까지 표시했고, 1954.3~1961.8 표준시(UTC+8:30)와 서머타임 기간 출생자는 실제 시각과 차이가 있을 수 있어요.<br>
+    재미와 자기 이해를 위한 앱이며, 중요한 결정의 근거로 삼기에는 적합하지 않습니다.
+  </p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0. 기초 데이터
+   ========================================================= */
+const STEM_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEM_K = ['갑','을','병','정','무','기','경','신','임','계'];
+const BR_H   = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BR_K   = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const EL_K   = ['목','화','토','금','수'];
+const EL_H   = ['木','火','土','金','水'];
+const EL_COLOR = ['#4f6f52','#c2654a','#c49445','#787a76','#4f6d82'];
+const EL_SOFT  = ['rgba(79,111,82,.10)','rgba(194,101,74,.10)','rgba(196,148,69,.12)','rgba(120,122,118,.10)','rgba(79,109,130,.10)'];
+const STEM_EL = [0,0,1,1,2,2,3,3,4,4];
+const STEM_YANG = [1,0,1,0,1,0,1,0,1,0];
+const BR_EL   = [4,2,0,0,2,1,1,2,3,3,2,4];
+const BR_MAIN = [9,5,0,1,4,2,3,5,6,7,4,8];
+const JANGAN = [[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+const TERM_NAMES = ['소한','대한','입춘','우수','경칩','춘분','청명','곡우','입하','소만','망종','하지','소서','대서','입추','처서','백로','추분','한로','상강','입동','소설','대설','동지'];
+const NOMINAL_DAY = [5,20,4,19,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,22];
+const EL_GEN = [1,2,3,4,0];   // 상생
+const EL_CTL = [2,3,4,0,1];   // 상극
+
+/* 만세력 원자료: 1938~2042 24절기 / 1940~2040 음력 */
+const SOLAR_TERMS_DATA = {1938:"67ns5phr59ku4yoi6og86rnr73155t0n6lqt5rvv6ybe6eqa5wkn78zg6nhh5x8l6uog5pja66ag6e9n6e0j66i25tci5ca6",1939:"6o6c65sd5q1c5evd74rn77ng7j6g68s071rc67gp7eae6u9z6cmw7opa73q36d867b2a65qi6mqg6ukf6ugi6mte69s95slr",1940:"74nb6m5b66kg5va45qnx5tfl651r4ul15njd4tao5zxr5g4z4y5q6al35p654z3t5wgw4rk1582p5g9l5fon58dk4uwe4e33",1941:"5pqg57nx4rqt4gxv66or69xy6l9n5b8763wn59ya6gdq5wnt5elj6qvw65ks5f8c6cvw57mo5ojt5wdc5w845oiz5bh84u9f",1942:"66bq5nv158ct4x5v6nbj6q5q71vu5rdd6kfn5pyp6wql6cjd5uqo76oq6liu5v1b6sqf5njj64g96chb6cak64uk5rpw5apr",1943:"6mna64bc5omp5dj073hk76gd7hys67on70h566cy7crx6t0s6at27n7u71n56bjy78w663zp6klo6stu6sdx6l3o67qn5qwb",1944:"72lb6kfp64i45tl45one5rsy63624t1s5lug4rsy5yei5ek54wof68te5nnp4x5o5uws4pit56io5e9b5e7456gi4ti04c8i",1945:"5odb55t84qc74f0o657c67xy6jqg597l62d957zc6etc5ur25cwy6ozz63or5db26ars55n15ma05ucm5twy5mju598o4sdr",1946:"64735m2756ae4ve46l916oef6zsc5pnr6ic05ocs6uph6b275sud75a06jqb5tk56qxx5lvs62k26alu6a9962t15pk758ko",1947:"6keg624d5mbu5bad715874537flo659t6y5663vc7akb6qjn68td7kvx6zwf69f577bb61zq6j276qv26qsm6j2m661k5or3",1948:"70s86i6h62lv5r905mof5pem613n4qll5jn94pc95w285c5x4u8t66ks5l854v4e5skg4no7549s5chy5byu54nx4r6l4ab8",1949:"5lwg53q34npy4ct062hf65o16gyn56wv5zl655oo6c3p5sgw5ad06mqs61d75b4k68qf53lr5kif5sgx5sbk5kqn57nj4qhy",1950:"62ge5jz754ah4t126iz06lqk6xa55mqn6fpb5l9h6s1b67wc5q6i72666h4b5qmw6ogb5j8p60a568aj688t60s15nrz56q1",1951:"6iqh60am5kma59c06z8g71yv7dei62w86vnn61dv77ul6o1o65y37iep6wyp66z374eh5zli6g8q6ok16o4a6gwz63jp5mrx",1952:"6yg36gbu60c05pee5kc35neu5yl44od55gy84mun5ta759h74rir63sq5iny4scy5q714kzk522259wy59vw527a4p8h47zq",1953:"5k3951je4m0d4aod60s163gt6f5654if5xjg530a69r55pk757qj6jr85ykm587i65w150tw5hpf5pue5plj5i8n551i4o48",1954:"5zzc5hq851z14qxq6gsv6jt06v6p5kwp6djt5jf86ppp65ye5nod70386eiu5og36lvb5h065xrk661w65s95yji5lbe54gd",1955:"6g7o5xyx5i1956z66wnl6zmh7awo60kj6ta65z0t75kp6lkl63q47ft76urp64bq72955x076e6z6m3p6m796elc61pv5khz",1956:"6wmc6e0b5yfr5mzn5icq5kxu5wk24lwk5ewv4kh85r81577w4pd161lh5gbb4q4u5nnq4iqi4zfx57p957b750304mrf45yy",1957:"5hp94zk74jmx48oj5yct61fg6cnf52gs5v1i511l67dk5nqi55kn6i115wlq56gt640j4yzj5fu05nwa5npb5g8x53534m4v",1958:"5y355frd501w4owo6es46hlo6t0n5ih26ba55gt96ngm63b45lk16xkf6cky5m4q6k285eut5vzy63yv63zr5wgg5jij52e0",1959:"6eh25vza5ge6552i6v2b6xqv79965ynl6rgr5x2f73kf6jn861lg7e016sn462os70815vi56c8e6kmb6k7d6d0r5zm05it2",1960:"6uem6c8k5w6g5l7p5g455j735uco4k5x5cps4io25p1855aq4n9e5zmn5efv4o9j5m3u4h274y6i5671567b4ymh4lmr44f0",1961:"5geu4xtp4i5846rb5wpp5zdi6aya50bw5tbn4ytc65kz5leg53nc6fnm5uku5473620s4wys5e0w5m6w5m4w5eso51r04ks9",1962:"5wq15ecc4ykr4nc66d546fx86r955gsk69fz5f7p6lkd61sg5jlh6w276akf5kl16i1s5dat5u3a62ip62a65v6y5hzl5198",1963:"6czx5utm5ess53q86t8l6w4t77775wsc6pat5v1471gb6hiz5zmy7bux6qul60k26yjv5tf86aof6io06itt6ba45ygv5hax",1964:"6th26aw95vc35jve5f6n5hof5t6o4idc5b994gn65nbu536y4ldt5xk45cf64m995jz94f3u4vzy54af54154wso4jkb42qd",1965:"5ej54wby4ggq45fl5v505y3x69b84yzj5rhe4xbx63js5jt351jv6e0j5sjw52jd603w4va25c6m5kgk5kau5d0h4zvs4iz7",1966:"5uui5ckn4wqx4lmw6bdl6e876pi85ezb67my5d5m6jmy5zfw5hjz6tiy68hw5i1p6g1k5avx5s6l608k60g15sze5g6t4z2s",1967:"6b8e5sod5d3951nc6rls6u5c75mj5uvz6np75t606zos6fmc5xl679uo6oie5ygx6w1p5rbj684p6gkz6ga8697c5vwy5f70",1968:"6qvg68pz5so65hn85chk5fgp5qiw4g8o58p54elz5kw2516d4j1o5vgk5a5l4k0y5hr64crp4ttd51xb51ws4ugs4hhm40fg",1969:"5cfv4tzh4e9z42yp5stk5vhi66wu4w8w5p354uj5617g5h004z8v6b8j5q7r4zsi5xoh4sjl59nt5hqe5hqt5abo4xdd4gco",1970:"5sen59zj4uc24j1j68xd6blv6myy5ccz650h5amf6gzc5x3c5exv6rdq65yf5g0o6djb58ud5pmn5y315xs55qor5de14wna",1971:"68b05q4z5a284z0u6ohu6rfl72g25s2i6khr5q986wkd6cov5uph770t6lz95vto6tuh5ouw665l6e8i6ee766v35tzb5crm",1972:"6otj66655qhi5eyv5a6r5cnp5o474dal56674bje5i8y4y2k4gbr5sgh57fq4h985f5b4aao4rdo4zp34zlm4scd4f733y9c",1973:"5a224ro74bqu40hs5q4w5swp64354tmp5m5h4rxy5y7o5eha4w9v68sv5ndl4xha5v344qf857de5fu85fq058lx4vh84eoo",1974:"5qh4587x4s7z4h1m66js69b06kce59ri628n57sb6e6e5u2z5c6s6oal63bk5czy6b3a561f5ngg5vln5vxw5ojy5bvj4ut2",1975:"67105og758ui4xaq6n5l6pif70uj5pw46ilg5nvo6uea6a8c5sb974ki6jf25tfj6r7m5mk263jh6c216bwa64v25ros5azr",1976:"6mrg64ln5olm5die58c45b6m5m5g4boz540749re5fwc4w4m4dx25qez55464f6l5cz5488d4pcr4xon4xpj4qfo4dg23wic",1977:"58gw4q3v4abi3z2k5oti5rif62sa4s3h5kqu4q475wlp5cb84ug466ec5lem4v0k5t294o0s55d95djq5dsa56fj4tn64cme",1978:"5oru56ah4qos4fas657k67rw6j5l58en612e56ia6cus5ss85alw6mwp61hp5biv694454ie5lfi5u1v5twm5mzi59t74t6r",1979:"64we5mrq56oc4vly6l0n6nwk6ytz5of36gqt5mhz6sox68tv5qpb73156hue5rq26pnq5kre62236aac6aik63615qdi59c2",1980:"6lfx62wt5n7k5bql56vf59c55kol49ty52mc47ya5emi4uem4co65oq953qg4dfx5bd746ej4nk34vt54vub4okw4bly3upc",1981:"56ow4obs48k53x9y5n0g5poq60wg4qb05iu64ohx5us15ayr4ss265ag5jvi4tzs5rk54mwq53rw5c9d5c2254zs4rt94b42",1982:"5mw554ra4orm4dpd636x66116gzv56gj5yti54ee6ao45qmm58na6kty5ztu59lk67oz52p15k3l5s895siq5l2o58by4r7d",1983:"63dn5ks155614tmu6jin6lwk6xa05mbp6f285kay6qv366mr5osb70z56fxm5pwp6ntk5j5g609568qe68mv61id5obx57hn",1984:"6j7w60w75kv359mv54h0578i5i9847rk505345w85c2n4sc04a4t5mpa51e14bki59cj44qx4lv14uc24ubt4n5l4a2l3t5u",1985:"54yb4mjr46jh3v845kr65neu5yio4nv25gf34lvs5sc6585u4qbb62d15hfd4r3n5p8i4k8f51ox59wd5a9152wh4q73494n",1986:"5lal52ov4n0p4bfs618663kh6eu853wb5wj551uq68a75o68565k6igy5x8b57b8651v50i75hj95q7l5q585j9q565d4pje",1987:"619i5j3652xz4rr76h1d6jqo6uhm5jw16c1h5hoy6nrv63y75lsq6yac6d505n8l6l8b5gjh5xvf669d66hd5z8v5mev55gb",1988:"6hhn5z0b5j7857qg52pj554e5g9845as4xv2432q59l44paj47j55jlf4yq048i856na41s64j664rhi4rpg4kfv47lb3qmb",1989:"52oe4k7h44h43t235isv5lb45whw4lp05e624jlg5pt055so4nkp60035emq4ot75mhz4i0r4z1k57qj57ns50rj4nmq470i",1990:"5ir950mg4kj849fb5ys461k56cdl51sc5tz84zii65lf5liw53d36fk55ug654ay62el4xkl5f305nf75nv05gm153zf4mzg",1991:"5z6p5gmb50xw4pd46f4e6hf86snx5hm36a905fdz6lw561jk5jol6vqt6aqb5klm6ilq5dw95v5x63ol63t05wrf5jt75317",1992:"6ey05wly5goa55cc506s52s25dra432x4ven410g575h4nbu453c5hmz4w9u46h1546n3znb4gpr4pb44pay4iay459i3ojv",1993:"50e24i5u425s3qyg5geu5j3p5u204jds5br14h735nhn53bu4ldo5xh05ci64m7z5kd34fdg4wup551r55fr4y374lg544et",1994:"5gnz4y454ijd46zx5wuq5z6n6ah14zg35s2a4x9063oc5jfi51gj6dom5sjh52l360fy4vw15d0g5lnz5ln85epr51ly4kxn",1995:"5wol5egj4yd94n5r6ciq6f826q1k5ffw67m95d986jb05zhj5h9w6ttn68mg5iu76gt25c9o5tlb624f62b65v635i8u51bq",1996:"6d855ur95esx53d14y7z50p45bre40wl4tfh3yqq55884kzt43885fbd4uhi44a452iq3xo84f764nj54nw54gm743v53mtl",1997:"4ywk4gan40j23oxn5emr5gz25s5s4h8r59sj4f5z5lig51hg4jej5vtx5akq4ks55ik44e504v8k540i54084x724k3x43jj",1998:"5fa24x4l4gyl45rd5uzc5xmx68ay4xmo5ppg4v9961aj5hci4z6y6bkj5qh950ie5ymm4ty15bgv5jxl5kdt5d8u50mf4jpv",1999:"5vwc5de04xmw4m1w6bo36dwd6oyf5dss669v5bbl6hrh5xe45flv6rpr66vq5gtb6f0r5acl5rsm60az60kc5th95gmx4zst",2000:"6bsw5te55dj2523b4wyz4zeq5adc3zhz4rrs3x6l539v4jbr413h5dnd4sd642p150ip3w614dbo4m324m3z4f83425i3li6",2001:"4x9v4f2x3yzt3nt85d625fv65qop4fzw586x4dlx5jpm4zj64hfi5tk258jh4ide5gl24brg4tdp51qk529c4v0l4ifx41fl",2002:"5doa4v354ffy43u05tls5vut672g4vy65oi94tkp5zyv5fky4xlx69p15olr4ykh5wju4s0d59bi5i1m5i875bdc4yfh4hrq",2003:"5tlz5bbf4v8q4jw869836brl6mjj5bsq63xo59gx6fh55vlp5dbo6pv464kp5etr6cpv58a45pky5ya05yhv5rk25eod4xy2",2004:"69un5rid5bhg50354usm4x9158483x844pk93uux51774gz23z4e5b7v4qcw404x4ydm3ths4b254jda4jtg4cjy3zxe3ix5",2005:"4v4t4cjr3wvk3l935az75d7n5od44da555s74az75hbd4x554f3w5rg3569u4gfy5eak49uo4qzh4zqg4zql4swq4fu93za0",2006:"5b214sx94ct641mg5qvl5tik645t4tfk5lf84qwt5wtw5cvd4um2671s5lw94w1t5u554pln573l5fo25g1x58yr4w8g4fcl",2007:"5reo58x44t244hiq671v69cb6kbr597t61m456o26d1d5smy5ats6mwj624a5c1h6ad955pg5nb55vtl5w7v5p2z5cb94vcs",2008:"67d45osb58wf4xae4s5v4ugf55ge3uha4mtu3s5p4ybt4eb73w5058nl4nf53xru4vnm3re548mc4hic4hlh4atq3xrl3h61",2009:"4sva4amy3uer3j4m58b35awn5lka4au252wv48di5eep4uc54c6s5ofs53e54dcf5bk346v04oiq4x0c4xll4qhf4dyt3x1r",2010:"59ae4qpx4azj3zb75ox45r1l622s4qtq5j9i4o8p5uml5a7m4sca64fm5ji44th35rmk4n3354k45dac5dmn56s24tzr4dbv",2011:"5pat56yo4qyp4fi164tu676g6hvy56x45yyv54bi6a9u5qbs582b6ko05zfz59um67t553jr5kvs5tqe5ty25n4u5a854tlu",2012:"65gz5n8457534vt54qey4svz53lc3so64ksx3q234w7e4byx3u05565q4lb53v7k4tkh3otp46jj4eyi4fj548bd3vrd3er5",2013:"4qzv48e03sq73h2i56sn58z55k4448xk51eg46g25cr54sew4ady5mll51i64bn159n7459l4mlg4vga4vn14ow14by23ve5",2014:"57844p1648x83xmz5mvn5pf3601r4p8n5h774mmm5shb58ho4q4x62l85hcf4rkt5pmj4l8j52r65bj15bz0553h4sen4bos",2015:"5nq055bu4pd94duv638p65j86gd8559t5xjs52mu68x75ojg56oo6ir05xyk57ua667e51ic5j7e5rpu5s9l5l6058kp4rnp",2016:"63tq5l8y55gj4ts24ooh4qu951tv3qp44j1x3o904uh34ad93s9w54qm4jkm3twb4rta3nja44rm4dnv4drc47153u0c3dhf",2017:"4p8o47343qwj3fo154uf57fo5i0v47944z7w44ns5ala4qki48cs5kpu4zmw49pu57wg43b14kwv4tge4tyv4mvk4aa63ted",2018:"55l04n2t47ba3vpu5lau5nho5yhb4n8z5fme4kkj5qws56gc4om060ot5fvb4puh5o5l4jm6518h59x75acq53e94qmy49tn",2019:"5lso53b04nbo4bqf614463dc6e5q53475v8q50ip66iv5mim54af6gw65vpy567i6486503n5hhb5qgr5qof5jxz56yj4qc4",2020:"621x5jqu53hb4s2t4mio4oym4zjl3ont4gpr3m2a4s5k48103q0b529o4heg3rey4ptf3l7143014bj34c7245213sjm3bjm",2021:"4nqr45253p9q3dh2531b552c5g2g44rn4x6p425z58iz4o5s469a5ig84xi347me55s941f44iwz4rt44s5q4lfx48mt3s2j",2022:"53z44lou45kc3u3h5j8r5ljk5w1n4l0f5cva4i5p5nz453z94lni5y7t5d0q4nf05lhw4ha54ytd57rd587m51hv4ost4880",2023:"5k7r51wx4lun4acx5zk861sk6cdo516o5t7a4y7f64aq5jwk51za6e495tea53e961wk4xba5f5v5nql5of15hc754ul4nx9",2024:"605y5hjw51sw4q1o4kxq4myi4xvp3mjk4est3jr94pwk45l33nhj4zu54erj3p3r4n6x3j0q40ft49gf49p7431u3q4139lx",2025:"4le9437t3n133bqm50vv53eb5dwt431c4uvc407555ya4luj43gg5ft64um144sf52yi3yk34g8g4p0m4pmf4iqz467a3pgr",2026:"51m74j6i43b63rq75h615jce5u6h4ix45b564g195m8n51ov4jr05vpv5av94krc5j4q4ekl4wcn552z55qg4yuk4mb645jc",2027:"5ho54z5b4j8q47jh5wxl5z0y69sz4yla5qpx4vue61v05hq24zht6bzt5qsl517t5z794v2o5cg85lii5lry5f6o52ad4ltt",2028:"5xml5fg34z7l4nuz4i904kob4v4y3k7n4c483hgb4neo43bc3l6j4xhz4cj83mlg4kwr3gbc3y1y46lz479240683noo36sc",2029:"4j1d40h03kq5390s4yky50mz5bl1408n4skt3xh153sl4jch41hb5dm54sri42tx513n3wnz4e8m4n184nfj4glv43ui3n71",2030:"4z6g4gu440tm3pbg5el35gug5rg14gce58914dgd5ja44z864gwg5thh58au4isk5gvw4csk4ub553cj53q44x1u4k8743ni",2031:"5fi24x7f4h0p45ke5uon5wzw67iz4wfs5oeh4tif5zjf5f8i4x9c69hd5orh4yuq5xfg4sxb5avb5ji15k8z5d5u50oa4jo1",2032:"5vu95d3k4x914ld54g6k4i434t103hnb49yy3ewv4l6j40uj3iw34v7t4aae3kmd4iux3epu3wab45co45pz3z3h3m8c35oo",2033:"4hgy3z613iwq37fs4whf4ytg59953y9l4q2q3ve551694h5s3yti5bbx4q6440iv4ypp3uhs4c6u4l5k4lry4f2e42ia3lw1",2034:"4xyw4fku3zk03nxq5d5h5f8o5ptz4ehu56iy4bem5hiy4x1i4f595r8f56iy4gjc5f2z4all4sjh51ay523l4v7q4isr4201",2035:"5e864vn44fry43yd5tbi5v8265xb4uha5mj94rg75xgj5d724v1s67jm5mib4x1b5v7t4r8i58rp5hyg5ib75bsr4yxv4iis",2036:"5ubr5c5o4vwh4kj64ev44h884rkn3gjr489z3dij4ja43z5i3gvp4t9j48983ihn4gv93cig3ud5435j43vt3wyu3ki033os",2037:"4fw13xcv3hio35tj4v9o4xb6584v3wqq4oy23tqs4zxs4fd53xfo59gr4onh3yoe4x3j3spc4aih4jei4k244dbb40rh3k47",2038:"4w7x4dsn3xtk3m665bfs5dj35o4j4cv254rl49th5fmf4vfd4d1y5pjk54b74esk5cve48vb4qfe4zn750434tnh4gx840j3",2039:"5cez4u7z4dzf42ji5rj25tsr645q4t155ktt4pxr5vtg5bjc4tf965ny5ktt4uxd5tfm4oy656w85fl35ges59fk4x2e4g6u",2040:"5sh759u84u1o4i6w4czc4eut4pol3e6p46f43b8f4hh03x0y3f3p4rbq46gd3gog4ez03aqa3sck41c641s23v4d3id931tw",2041:"4drd3vha3fd233w04t104vao55r03un04mec3rky4xaj4d7e3ut557c34m4q3wjy4uor3qjn485n4h6j4hp24b1b3ydg3htn",2042:"4tto4bj73vgl3jyn594w5bc45lv24aln52iu47fl5df84sxy4ayd5n2552c84cdp5az746im4oix4x9t4y3v4r5f4eqh3xtv"};
+const LUNAR_DATA = [[0,1323,38],[6,2651,392],[0,2413,776],[0,2922,1131],[4,6996,1486],[0,2980,1870],[0,2889,2224],[2,6803,2578],[0,2709,2962],[7,5419,3316],[0,1325,3700],[0,2733,4054],[5,5482,4409],[0,3506,4793],[0,3492,5148],[3,7497,5502],[0,3402,5886],[8,6805,6240],[0,2710,6624],[0,1366,6978],[6,2741,7332],[0,2773,7716],[0,1746,8071],[4,3749,8425],[0,3749,8809],[0,3658,9164],[3,3222,9518],[0,2715,9901],[7,5462,10256],[0,1386,10640],[0,2905,10994],[5,5970,11349],[0,1874,11733],[0,1829,12087],[4,5707,12441],[0,2635,12825],[8,4779,13179],[0,685,13563],[0,1387,13917],[6,2921,14272],[0,3497,14656],[0,3474,15011],[4,6949,15365],[0,3365,15749],[10,6733,16103],[0,2646,16487],[0,694,16841],[6,5549,17195],[0,1748,17580],[0,3497,17934],[5,7570,18289],[0,3730,18673],[0,3366,19027],[3,2646,19381],[0,2647,19764],[8,4790,20119],[0,2906,20503],[0,1748,20858],[5,3785,21212],[0,1865,21596],[0,1683,21950],[4,5415,22304],[0,1323,22688],[0,2651,23042],[2,5466,23397],[0,874,23781],[7,6997,24135],[0,2980,24520],[0,2889,24874],[5,6803,25228],[0,2709,25612],[0,1325,25966],[3,2653,26320],[0,2733,26704],[9,5546,27059],[0,1490,27443],[0,3493,27797],[5,7498,28152],[0,3402,28536],[0,2709,28890],[4,5421,29244],[0,1366,29628],[0,2741,29982],[2,5546,30337],[0,1746,30721],[6,3749,31075],[0,3749,31459],[0,3658,31814],[5,3222,32168],[0,3227,32551],[0,1370,32906],[3,2773,33260],[0,2921,33644],[11,5970,33999],[0,1874,34383],[0,2853,34737],[6,5707,35091],[0,2635,35475],[0,1195,35829],[5,1371,36183],[0,1389,36567]];
+
+
+/* =========================================================
+   1. 만세력 엔진
+   ========================================================= */
+const B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+function b36(s){ let n=0; for(let i=0;i<s.length;i++) n = n*36 + B36.indexOf(s[i]); return n; }
+
+const termCache = {};
+function term(y, k){                       // k: 0=소한 … 23=동지
+  const key = y + ':' + k;
+  if(termCache[key]) return termCache[key];
+  const raw = SOLAR_TERMS_DATA[y];
+  if(!raw) return null;
+  const v = b36(raw.substr(k*4, 4));
+  const delta = Math.floor(v/86400) - 2;
+  const sec   = v % 86400;
+  const t = { y:y, k:k, m: Math.floor(k/2)+1, d: NOMINAL_DAY[k] + delta,
+              hh: Math.floor(sec/3600), mm: Math.floor(sec%3600/60), ss: sec%60, name: TERM_NAMES[k] };
+  t.t = Date.UTC(t.y, t.m-1, t.d, t.hh, t.mm, t.ss);
+  termCache[key] = t;
+  return t;
+}
+
+function jdn(y, m, d){
+  const a = Math.floor((14-m)/12), yy = y + 4800 - a, mm = m + 12*a - 3;
+  return d + Math.floor((153*mm+2)/5) + 365*yy + Math.floor(yy/4) - Math.floor(yy/100) + Math.floor(yy/400) - 32045;
+}
+
+/* 음력 → 양력 */
+function lunarToSolar(ly, lm, ld, leap){
+  if(ly < 1940 || ly > 2040) return null;
+  const row = LUNAR_DATA[ly - 1940];
+  if(!row) return null;
+  const leapM = row[0], mask = row[1], off = row[2];
+  const total = 12 + (leapM ? 1 : 0);
+  let idx;
+  if(!leapM) idx = lm - 1;
+  else if(lm < leapM) idx = lm - 1;
+  else if(lm === leapM) idx = leap ? leapM : leapM - 1;
+  else idx = lm;                 // 윤달 뒤쪽은 한 칸 밀림
+  if(idx < 0 || idx >= total) return null;
+  let days = 0;
+  for(let i=0;i<idx;i++) days += ((mask >> i) & 1) ? 30 : 29;
+  days += ld - 1;
+  const lenIdx = idx;
+  const monthLen = ((mask >> lenIdx) & 1) ? 30 : 29;
+  if(ld < 1 || ld > monthLen) return { error:'day', monthLen: monthLen };
+  const base = Date.UTC(1940,0,1) + off*86400000;
+  const dt = new Date(base + days*86400000);
+  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth()+1, d: dt.getUTCDate(), monthLen: monthLen };
+}
+
+function lunarMonthLength(ly, lm, leap){
+  if(ly < 1940 || ly > 2040) return 30;
+  const row = LUNAR_DATA[ly - 1940];
+  if(!row) return 30;
+  const leapM = row[0], mask = row[1];
+  let idx;
+  if(!leapM) idx = lm - 1;
+  else if(lm < leapM) idx = lm - 1;
+  else if(lm === leapM) idx = leap ? leapM : leapM - 1;
+  else idx = lm;
+  return ((mask >> idx) & 1) ? 30 : 29;
+}
+
+/* 양력 → 음력 */
+function solarToLunar(y, m, d){
+  if(y < 1940 || y > 2040) return null;
+  const off = Math.round((Date.UTC(y,m-1,d) - Date.UTC(1940,0,1))/86400000);
+  let ly = y;
+  for(let i = LUNAR_DATA.length-1; i>=0; i--){
+    if(LUNAR_DATA[i][2] <= off){ ly = 1940 + i; break; }
+  }
+  let rest = off - LUNAR_DATA[ly-1940][2];
+  const leapM = LUNAR_DATA[ly-1940][0], mask = LUNAR_DATA[ly-1940][1];
+  const seq = [];
+  for(let i=1;i<=12;i++){ seq.push({m:i, leap:false}); if(leapM===i) seq.push({m:i, leap:true}); }
+  for(let i=0;i<seq.length;i++){
+    const len = ((mask >> i) & 1) ? 30 : 29;
+    if(rest < len) return { y: ly, m: seq[i].m, d: rest+1, leap: seq[i].leap, monthLen: len };
+    rest -= len;
+  }
+  return null;
+}
+
+/* 사주 계산 */
+function computeSaju(inp){
+  // inp: {cal:'solar'|'lunar', y,m,d, leap, hh, mm, unknown, jasi:'ya'|'jo'}
+  let sy = inp.y, sm = inp.m, sd = inp.d, lunarInfo = null;
+  if(inp.cal === 'lunar'){
+    const r = lunarToSolar(inp.y, inp.m, inp.d, !!inp.leap);
+    if(!r) return { error: '음력 날짜를 변환할 수 없습니다.' };
+    if(r.error === 'day') return { error: '음력 ' + inp.y + '년 ' + (inp.leap?'윤':'') + inp.m + '월은 ' + r.monthLen + '일까지 있습니다.' };
+    sy = r.y; sm = r.m; sd = r.d;
+    lunarInfo = { y: inp.y, m: inp.m, d: inp.d, leap: !!inp.leap };
+  }
+  const unknown = !!inp.unknown;
+  const hh = unknown ? 12 : inp.hh, mm = unknown ? 0 : inp.mm;
+  const jasi = inp.jasi === 'jo' ? 'jo' : 'ya';
+
+  // ---- 절기 기반 연주/월주 ----
+  const t0 = Date.UTC(sy, sm-1, sd, hh, mm);
+  const list = [];
+  for(const yy of [sy-1, sy, sy+1]){
+    for(let k=0;k<24;k+=2){
+      const t = term(yy, k);
+      if(t) list.push(t);
+    }
+  }
+  list.sort((a,b)=> a.t - b.t);
+  let last = null;
+  for(const t of list){ if(t.t <= t0) last = t; else break; }
+  if(!last) return { error: '출생 연도가 지원 범위(1940~2040년)를 벗어났습니다.' };
+
+  const monthOrder = (last.k/2 + 11) % 12;          // 0=인월
+  const sajuYear = last.y - (last.k === 0 ? 1 : 0);
+  const yearIdx = ((sajuYear - 4) % 60 + 60) % 60;
+  const ys = yearIdx % 10, yb = yearIdx % 12;
+  const ms = (ys % 5 * 2 + 2 + monthOrder) % 10;
+  const mb = (2 + monthOrder) % 12;
+
+  // ---- 일주 (자정 기준 / 23시 기준) ----
+  let dayY = sy, dayM = sm, dayD = sd;
+  if(jasi === 'jo' && !unknown && hh === 23){
+    const nx = new Date(Date.UTC(sy, sm-1, sd) + 86400000);
+    dayY = nx.getUTCFullYear(); dayM = nx.getUTCMonth()+1; dayD = nx.getUTCDate();
+  }
+  const dIdx = (jdn(dayY, dayM, dayD) + 49) % 60;
+  const ds = dIdx % 10, db = dIdx % 12;
+
+  // ---- 시주 ----
+  let hs = null, hb = null;
+  if(!unknown){
+    hb = Math.floor(((hh + 1) % 24) / 2);
+    hs = (ds % 5 * 2 + hb) % 10;
+  }
+
+  // ---- 팔자 구성 ----
+  const chars = [
+    { stem: ys, branch: yb, key:'year' },
+    { stem: ms, branch: mb, key:'month' },
+    { stem: ds, branch: db, key:'day' },
+  ];
+  if(!unknown) chars.push({ stem: hs, branch: hb, key:'hour' });
+
+  // 오행 분포 (8글자: 천간 + 지지 본기)
+  const el = [0,0,0,0,0];
+  chars.forEach(c=>{ el[STEM_EL[c.stem]]++; el[BR_EL[c.branch]]++; });
+  const totalChar = chars.length * 2;
+  const elPct = el.map(v=> Math.round(v/totalChar*1000)/10);
+
+  // 십신
+  const gods = chars.map(c=>({
+    stem: tenGod(ds, c.stem),
+    branch: tenGod(ds, BR_MAIN[c.branch])
+  }));
+
+  // 신강/신약
+  const meEl = STEM_EL[ds];
+  let selfW = 0, otherW = 0;
+  chars.forEach(c=>{
+    const w = c.key === 'day' ? 1.2 : 1;
+    [c.stem, BR_MAIN[c.branch]].forEach((s,i)=>{
+      const e = STEM_EL[s];
+      const ww = (c.key==='month' && i===1) ? 2.6 : (i===1 ? 1.25 : w);
+      if(e === meEl || EL_GEN[e] === meEl) selfW += ww; else otherW += ww;
+    });
+  });
+  const strengthPct = Math.round(selfW/(selfW+otherW)*100);
+  const strength = strengthPct >= 58 ? '신강' : strengthPct <= 42 ? '신약' : '중화';
+  const deukryeong = (BR_EL[mb] === meEl || EL_GEN[BR_EL[mb]] === meEl);
+
+  // 보완 오행 (가장 적은 오행, 동률이면 일간을 생하는 쪽 우선)
+  let needEl = 0;
+  const min = Math.min.apply(null, el);
+  const cands = [0,1,2,3,4].filter(i=> el[i] === min);
+  needEl = cands.sort((a,b)=> (EL_GEN[b]===meEl?1:0)-(EL_GEN[a]===meEl?1:0) || (EL_CTL[a]===meEl?-1:0)-(EL_CTL[b]===meEl?-1:0) )[0];
+
+  return {
+    ok: true,
+    solar: { y: sy, m: sm, d: sd },
+    lunarInfo: lunarInfo || solarToLunar(sy, sm, sd),
+    time: unknown ? null : { hh: hh, mm: mm },
+    unknown: unknown,
+    jasi: jasi,
+    sajuYear: sajuYear,
+    pillars: {
+      year:  { s: ys, b: yb, godS: gods[0].stem, godB: gods[0].branch },
+      month: { s: ms, b: mb, godS: gods[1].stem, godB: gods[1].branch },
+      day:   { s: ds, b: db, godS: gods[2].stem, godB: gods[2].branch },
+      hour:  unknown ? null : { s: hs, b: hb, godS: gods[3].stem, godB: gods[3].branch }
+    },
+    el: el, elPct: elPct, totalChar: totalChar,
+    meEl: meEl, dayStem: ds, dayBranch: db,
+    strength: strength, strengthPct: strengthPct, deukryeong: deukryeong,
+    needEl: needEl,
+    term: { name: last.name, y: last.y, m: last.m, d: last.d, hh: last.hh, mm: last.mm, k: last.k },
+    monthOrder: monthOrder
+  };
+}
+
+/* 십신 */
+function tenGod(dayStem, other){
+  const me = STEM_EL[dayStem], ot = STEM_EL[other];
+  const same = STEM_YANG[dayStem] === STEM_YANG[other];
+  if(me === ot) return same ? '비견' : '겁재';
+  if(EL_GEN[me] === ot) return same ? '식신' : '상관';
+  if(EL_CTL[me] === ot) return same ? '편재' : '정재';
+  if(EL_CTL[ot] === me) return same ? '편관' : '정관';
+  if(EL_GEN[ot] === me) return same ? '편인' : '정인';
+  return '비견';
+}
+
+/* =========================================================
+   2. 콘텐츠
+   ========================================================= */
+const DAY_MASTER = [
+  { name:'갑목', h:'甲', el:0, tag:'하늘을 향해 곧게 뻗는 큰 나무',
+    desc:'방향이 정해지면 흔들리지 않고 밀고 나가는 사람. 원칙과 명분을 중요하게 여기고, 남의 뒤에 서기보다 앞에서 길을 여는 쪽을 택합니다. 자존심이 세서 쉽게 굽히지 않지만, 한 번 신뢰를 주면 오래갑니다.',
+    kw:['추진력','리더십','정직함','장기적 시야'],
+    job:'새로운 판을 여는 일 — 기획, 창업, 교육, 조직을 이끄는 역할. 시키는 일만 반복하는 환경에서는 답답함을 느낍니다.',
+    money:'크게 벌고 크게 쓰는 편. 꾸준한 적립과 원칙이 재물의 안전판이 됩니다.',
+    love:'좋아하면 직진. 표현이 투박해 오해를 사기도 하지만 책임감으로 오래갑니다.',
+    warn:'고집이 지나치면 주변을 잃습니다. 때로는 휘어지는 유연함이 무기가 됩니다.' },
+  { name:'을목', h:'乙', el:0, tag:'바람에 휘지만 부러지지 않는 덩굴',
+    desc:'환경에 맞춰 몸을 낮추고, 결국엔 자기 자리를 만들어 내는 사람. 사람 사이의 분위기를 잘 읽고 부드럽게 판을 잇습니다. 겉은 유순해 보여도 속은 질깁니다.',
+    kw:['친화력','적응력','섬세함','끈기'],
+    job:'사람을 잇는 일 — 디자인, 콘텐츠, 상담, 영업, 서비스처럼 관계와 감각이 결과를 만드는 분야.',
+    money:'작은 돈을 꾸준히 모으는 타입. 사람을 통해 재물이 들어오는 구조가 잘 맞습니다.',
+    love:'상대에게 맞춰주다 속마음을 놓치는 경우가 있습니다. 원하는 것을 말로 꺼내는 연습이 필요합니다.',
+    warn:'눈치를 보다 결정을 미루면 기회를 놓칩니다.' },
+  { name:'병화', h:'丙', el:1, tag:'세상을 밝히는 태양',
+    desc:'존재 자체가 밝은 사람. 감정이 얼굴에 그대로 나타나고 사람들 사이에서 자연스럽게 중심이 됩니다. 드러내 놓고 이야기하는 것을 좋아하고, 숨기는 일을 잘 못합니다.',
+    kw:['열정','표현력','사교성','결단'],
+    job:'무대가 있는 일 — 방송, 마케팅, 강의, 영업, 엔터테인먼트. 뒤에서 묵묵히보다 앞에서 빛날 때 성과가 납니다.',
+    money:'들어오는 만큼 나가는 편. 씀씀이의 리듬을 잡으면 재물이 안정됩니다.',
+    love:'불꽃처럼 뜨겁게 시작하고 감정 기복이 그대로 드러납니다. 온도를 조절하는 것이 과제.',
+    warn:'말이 앞서 상처를 줄 수 있습니다. 한 박자 쉬고 말하는 습관.' },
+  { name:'정화', h:'丁', el:1, tag:'어둠을 비추는 촛불',
+    desc:'크게 타오르기보다 주변을 조용히 밝히는 사람. 사람의 마음을 읽는 감각이 뛰어나고 작은 것에서 의미를 찾습니다. 겉은 차분하지만 안에는 꺼지지 않는 열이 있습니다.',
+    kw:['통찰력','섬세함','집중력','배려'],
+    job:'전문성과 감각이 중요한 일 — 디자인, 연구, 의료, 예술, 기획, 상담. 조용히 깊어지는 분야에서 인정받습니다.',
+    money:'한 번에 크게보다 꾸준한 수익 구조에 강합니다. 전문성이 곧 재물.',
+    love:'마음을 잘 열지 않지만 한 번 열면 깊고 오래갑니다.',
+    warn:'혼자 삭이지 말고 표현하세요. 불은 밖으로 나와야 온기가 됩니다.' },
+  { name:'무토', h:'戊', el:2, tag:'모두를 품는 큰 산',
+    desc:'쉽게 흔들리지 않는 산처럼 든든함을 주는 사람. 말수가 적고 행동으로 신뢰를 쌓으며 주변이 기대는 중심이 됩니다. 변화보다 안정을 선호하고, 한 번 정한 것은 오래 지킵니다.',
+    kw:['안정감','책임감','포용력','지구력'],
+    job:'조직을 받쳐 주는 자리 — 관리, 부동산, 건설, 공공, 운영. 오래 쌓아 완성하는 일에서 강합니다.',
+    money:'재물을 지키는 힘이 큽니다. 실물 자산과 인연이 깊습니다.',
+    love:'표현이 적어 무심해 보이지만 행동으로 책임을 다합니다.',
+    warn:'변화를 미루다 기회를 놓치지 않도록, 새로움을 일부러 선택해 보세요.' },
+  { name:'기토', h:'己', el:2, tag:'씨앗을 키우는 밭',
+    desc:'부드럽게 모든 것을 받아들이고 키워내는 사람. 실무에 강하고 사람의 장점을 끌어올리는 데 능합니다. 겉으로는 유연하지만 속은 계산이 빠릅니다.',
+    kw:['실무력','포용력','조율','현실감각'],
+    job:'기획, 운영, 교육, 서비스, 유통처럼 사람과 일을 정리하고 돌보는 일.',
+    money:'꾸준한 관리로 재물을 불립니다. 작은 이익을 오래 챙기는 타입.',
+    love:'상대를 챙기는 방식으로 애정을 표현합니다. 받는 것도 배워야 합니다.',
+    warn:'혼자 다 짊어지면 지칩니다. 나눠야 오래갑니다.' },
+  { name:'경금', h:'庚', el:3, tag:'불순물을 걸러내는 강철',
+    desc:'결단이 빠르고 선이 분명한 사람. 옳고 그름을 가리며 불필요한 것을 쳐내는 데 주저하지 않습니다. 거칠어 보일 수 있지만 의리는 깊습니다.',
+    kw:['결단력','실행력','의리','정의감'],
+    job:'결과가 명확한 일 — 법, 의료, 군경, 영업, 제조, 스포츠. 승부가 나는 자리에서 강합니다.',
+    money:'크게 벌고 과감히 움직이는 편. 원칙과 손절 기준이 재물의 핵심.',
+    love:'직진하고 확실하게 표현합니다. 다만 상대의 속도도 살펴야 합니다.',
+    warn:'단칼에 자르기 전에 한 번 더 듣는 여유가 관계를 지킵니다.' },
+  { name:'신금', h:'辛', el:3, tag:'빛을 머금은 보석',
+    desc:'섬세하고 감각적인 사람. 작은 결점도 그냥 지나치지 않는 정교함이 있고 자기만의 기준이 분명합니다. 겉은 차갑지만 안은 여립니다.',
+    kw:['정교함','미적 감각','완벽주의','분별력'],
+    job:'완성도가 중요한 분야 — 디자인, 뷰티, 패션, 의료, 금융, 정밀 제조.',
+    money:'관리형. 새는 돈을 막고 자산을 다듬는 데 능합니다.',
+    love:'표현이 세련됐지만 서운함은 잘 말하지 않습니다. 정직한 표현이 필요합니다.',
+    warn:'완벽을 기다리다 시작을 미루지 마세요.' },
+  { name:'임수', h:'壬', el:4, tag:'모든 것을 받아들이는 바다',
+    desc:'넓게 흐르고 깊게 생각하는 사람. 지식과 경험을 쌓아 큰 그림으로 판단하고 사람을 가리지 않습니다. 한 곳에 머물기보다 흐르며 확장합니다.',
+    kw:['지혜','포용','확장성','유연한 사고'],
+    job:'흐름을 읽는 일 — 전략, 기획, 무역, IT, 금융, 교육, 콘텐츠. 여러 분야를 잇는 역할에서 빛납니다.',
+    money:'돈이 크게 들어오고 크게 나갑니다. 흐름을 관리하는 시스템이 필요합니다.',
+    love:'자유롭고 시원한 관계를 좋아합니다. 깊이를 보여 주는 연습이 필요합니다.',
+    warn:'생각이 많아 행동이 늦어질 수 있습니다. 일단 흘러가 보세요.' },
+  { name:'계수', h:'癸', el:4, tag:'조용히 스며드는 비와 이슬',
+    desc:'부드럽게 스며들어 사람과 분위기에 깊이를 더하는 사람. 감수성이 예민하고 직관이 빠릅니다. 조용하지만 관찰력이 날카롭습니다.',
+    kw:['직관','공감','섬세함','집중'],
+    job:'연구, 상담, 예술, 글쓰기, 의료, 데이터처럼 조용히 파고드는 일.',
+    money:'작은 것을 모아 크게 만드는 타입. 충동 지출만 막으면 안정적입니다.',
+    love:'깊게 사랑하지만 표현은 조용합니다. 말보다 마음을 읽어 주는 사람과 잘 맞습니다.',
+    warn:'기분에 따라 흔들리지 않도록 나만의 루틴을 가지세요.' }
+];
+
+const GOD_INFO = {
+  비견:{h:'比肩', d:'나와 같은 기운'}, 겁재:{h:'劫財', d:'경쟁과 지출'},
+  식신:{h:'食神', d:'재능과 여유'},   상관:{h:'傷官', d:'표현과 반항'},
+  편재:{h:'偏財', d:'기회와 활동'},   정재:{h:'正財', d:'안정과 축적'},
+  편관:{h:'偏官', d:'압박과 돌파'},   정관:{h:'正官', d:'책임과 평가'},
+  편인:{h:'偏印', d:'탐구와 직관'},   정인:{h:'正印', d:'배움과 보호'}
+};
+
+const REL_SCORE = { 비견:6, 겁재:-5, 식신:10, 상관:1, 편재:7, 정재:9, 편관:-4, 정관:8, 편인:2, 정인:9 };
+const REL_LINE = {
+  비견:'내 힘이 그대로 드러나는 날. 내 페이스로 밀고 나가기 좋지만, 남과 부딪히면 손해가 큽니다.',
+  겁재:'경쟁과 지출이 함께 오는 기운. 돈 거래와 보증은 오늘만큼은 피하세요.',
+  식신:'말과 손이 잘 풀리는 날. 먹고 즐기고 표현하는 자리에서 복이 붙습니다.',
+  상관:'재주가 빛나지만 말이 앞서기 쉬운 날. 윗사람과의 대화는 한 번 더 다듬으세요.',
+  편재:'예상 밖의 기회와 재물이 스치는 날. 크게 걸기보다 빠르게 챙기세요.',
+  정재:'차곡차곡 쌓이는 안정적인 기운. 미뤄둔 정리와 저축에 좋은 날입니다.',
+  편관:'압박과 변수가 생기기 쉬운 날. 무리한 일정을 줄이고 우선순위를 세우세요.',
+  정관:'평가와 책임이 따르는 자리에서 인정받는 날. 원칙대로 움직이면 이깁니다.',
+  편인:'생각이 깊어지는 날. 공부와 아이디어 정리에 강하지만 혼자만의 세계에 갇히지 마세요.',
+  정인:'돕는 사람과 정보가 들어오는 날. 배움과 문서 작업에 길합니다.'
+};
+const CAUTION = {
+  겁재:'금전 거래·보증·공동 결제', 편관:'무리한 일정, 감정적 대응', 상관:'말실수, 윗사람과의 마찰',
+  충:'이동·계약의 변수, 약속 시간 확인', 비견:'고집, 밀어붙이기'
+};
+const EL_COLOR_NAME = ['딥 그린','브릭 레드','오커 골드','스틸 그레이','네이비 블루'];
+const EL_NUMBER = ['3 · 8','2 · 7','5 · 0','4 · 9','1 · 6'];
+const EL_ITEM = ['작은 화분, 나무 소재 소품','따뜻한 차 한 잔, 붉은 소품','도자기 컵, 황토색 가방','금속 시계, 화이트 셔츠','물병, 검은 가죽 지갑'];
+
+
+const GROUPS = { 비겁:['비견','겁재'], 식상:['식신','상관'], 재성:['편재','정재'], 관성:['편관','정관'], 인성:['편인','정인'] };
+const GROUP_STR = {
+  비겁:'나를 세우는 힘(비겁)', 식상:'재능을 밖으로 꺼내는 힘(식상)',
+  재성:'현실을 다루고 재물을 만드는 힘(재성)', 관성:'책임과 규율로 신뢰를 얻는 힘(관성)',
+  인성:'배우고 받아들이는 힘(인성)'
+};
+const GROUP_WEAK = {
+  비겁:'다만 비겁이 거의 없어 남의 눈치를 보며 내 몫을 놓치기 쉽습니다.',
+  식상:'다만 식상이 거의 없어 속에 있는 재능을 밖으로 꺼내는 통로가 좁습니다.',
+  재성:'다만 재성이 거의 없어 돈과 현실을 다루는 감각을 따로 훈련해야 합니다.',
+  관성:'다만 관성이 거의 없어 규율과 마감이 느슨해지기 쉽습니다.',
+  인성:'다만 인성이 거의 없어 혼자 정리하고 되새기는 시간이 부족해집니다.'
+};
+const GROUP_ADVICE = {
+  비겁:'내 페이스는 강점이니 한 번씩 남의 속도를 확인하면 훨씬 멀리 갑니다.',
+  식상:'표현하는 자리를 일부러 만들면 재능이 곧 성과가 됩니다.',
+  재성:'작은 수입과 지출을 기록하는 습관이 재물의 흐름을 바꿉니다.',
+  관성:'정해진 규칙 안에서 움직일 때 오히려 자유로워집니다.',
+  인성:'배운 것을 남에게 설명해 보면 생각이 단단해집니다.'
+};
+const EL_OVER = [
+  '목(木)이 넘쳐 밀고 나가는 힘은 크지만 마무리하는 힘이 얇아질 수 있습니다.',
+  '화(火)가 넘쳐 열정과 표현이 앞서고 차분히 가라앉히는 힘이 부족해지기 쉽습니다.',
+  '토(土)가 넘쳐 안정과 고집이 함께 커지고 흐름을 만드는 힘이 약해지기 쉽습니다.',
+  '금(金)이 넘쳐 기준과 결단이 날카롭고 유연하게 풀어내는 힘이 부족해지기 쉽습니다.',
+  '수(水)가 넘쳐 생각과 확장이 많고 붙잡아 주는 중심이 약해질 수 있습니다.'
+];
+
+function narrative(s){
+  const cnt = { 비겁:0, 식상:0, 재성:0, 관성:0, 인성:0 };
+  [s.pillars.year, s.pillars.month, s.pillars.day, s.pillars.hour].filter(Boolean).forEach(p=>{
+    Object.keys(GROUPS).forEach(g=>{
+      if(GROUPS[g].indexOf(p.godS) >= 0) cnt[g]++;
+      if(GROUPS[g].indexOf(p.godB) >= 0) cnt[g]++;
+    });
+  });
+  const order = Object.keys(cnt).sort((a,b)=> cnt[b]-cnt[a]);
+  const top = order[0];
+  const zero = order.filter(g=> cnt[g] === 0);
+  const strongEl = s.el.indexOf(Math.max.apply(null, s.el));
+  const parts = [];
+  parts.push(s.strength === '신강' ? '기운이 강하게 서 있는 사주입니다.'
+    : s.strength === '신약' ? '주변의 기운에 힘을 얻는 사주입니다.' : '강함과 약함이 균형을 이룬 사주입니다.');
+  parts.push(EL_OVER[strongEl]);
+  parts.push(GROUP_STR[top] + '이 가장 또렷합니다.');
+  if(zero.length) parts.push(GROUP_WEAK[zero[0]]);
+  parts.push(GROUP_ADVICE[top]);
+  return parts.join(' ');
+}
+
+/* =========================================================
+   3. 렌더 유틸
+   ========================================================= */
+const $ = s=> document.querySelector(s);
+const $$ = s=> Array.prototype.slice.call(document.querySelectorAll(s));
+const esc = s=> String(s).replace(/[&<>"]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad2 = n=> (n<10?'0':'')+n;
+
+function elColor(i){ return EL_COLOR[i]; }
+const EL_BATCHIM = [true, false, false, true, false];   // 목·금은 받침 있음
+function iGa(i){ return EL_BATCHIM[i] ? '이' : '가'; }
+function stemCell(s, main){
+  return '<div class="hanja" style="color:'+EL_COLOR[STEM_EL[s]]+'">'+STEM_H[s]+'</div><div class="ko">'+STEM_K[s]+'</div>';
+}
+function branchCell(b){
+  return '<div class="hanja" style="color:'+EL_COLOR[BR_EL[b]]+'">'+BR_H[b]+'</div><div class="ko">'+BR_K[b]+'</div>';
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=> t.classList.remove('show'), 2000);
+}
+
+/* =========================================================
+   4. 사주 렌더
+   ========================================================= */
+function renderSaju(s){
+  const dm = DAY_MASTER[s.dayStem];
+  const p = s.pillars;
+  const cols = [
+    { key:'hour', label:'시주', data:p.hour },
+    { key:'day',  label:'일주', data:p.day },
+    { key:'month',label:'월주', data:p.month },
+    { key:'year', label:'연주', data:p.year }
+  ];
+
+  const inputType = s.inputCal === 'lunar' ? '음력' : '양력';
+  let dateLine = s.solar.y + '년 ' + s.solar.m + '월 ' + s.solar.d + '일';
+  if(inputType === '음력' && s.lunarInfo){
+    dateLine = '음력 ' + s.lunarInfo.y + '.' + s.lunarInfo.m + '.' + s.lunarInfo.d + (s.lunarInfo.leap?' (윤달)':'') + ' → 양력 ' + dateLine;
+  }
+  const timeLine = s.unknown ? '시간 모름' : pad2(s.time.hh) + ':' + pad2(s.time.mm);
+
+  // 표
+  let head = '<div class="p-row-label" style="border-bottom:1px solid rgba(180,142,93,.26)"></div>';
+  cols.forEach(c=>{ head += '<div class="p-head'+(c.key==='day'?' day':'')+'">'+c.label+'</div>'; });
+
+  let rowGod = '<div class="p-row-label">십신</div>';
+  let rowStem = '<div class="p-row-label">천간</div>';
+  let rowBranch = '<div class="p-row-label">지지</div>';
+  let rowEl = '<div class="p-row-label">오행</div>';
+  let rowJg = '<div class="p-row-label">지장간</div>';
+
+  cols.forEach(c=>{
+    const bg = c.key==='day' ? ' col-day' : '';
+    if(!c.data){
+      rowGod += '<div class="cell god'+bg+'"><span class="g1" style="color:var(--faint)">—</span><span class="g2">&nbsp;</span></div>';
+      rowStem += '<div class="cell stem'+bg+'"><span class="big-unknown">?</span><div class="ko">모름</div></div>';
+      rowBranch += '<div class="cell branch'+bg+'"><span class="big-unknown">?</span><div class="ko">모름</div></div>';
+      rowEl += '<div class="cell element'+bg+'"></div>';
+      rowJg += '<div class="cell hidden'+bg+'"></div>';
+      return;
+    }
+    const isDay = c.key === 'day';
+    rowGod += '<div class="cell god'+bg+'"><span class="g1'+(isDay?' dm':'')+'">'+(isDay?'일간':c.data.godS)+'</span>'
+            + '<span class="g2">'+c.data.godB+'</span></div>';
+    rowStem += '<div class="cell stem'+bg+'">'+ stemCell(c.data.s) +'</div>';
+    rowBranch += '<div class="cell branch'+bg+'">'+ branchCell(c.data.b) +'</div>';
+    rowEl += '<div class="cell element'+bg+'"><span class="el-tag" style="color:'+EL_COLOR[STEM_EL[c.data.s]]+'">'+EL_K[STEM_EL[c.data.s]]+'</span>'
+           + '<span class="el-tag" style="color:'+EL_COLOR[BR_EL[c.data.b]]+'">'+EL_K[BR_EL[c.data.b]]+'</span></div>';
+    const jg = JANGAN[c.data.b].map(x=>STEM_H[x]).join('');
+    rowJg += '<div class="cell hidden'+bg+'">'+jg+'</div>';
+  });
+
+  const table = '<div class="pillars">'+head+rowGod+rowStem+rowBranch+rowEl+rowJg+'</div>';
+
+  // 오행 도넛
+  const R = 52, C = 2*Math.PI*R;
+  let acc = 0, arcs = '';
+  s.elPct.forEach((pct,i)=>{
+    const len = C * pct/100;
+    if(len <= 0) return;
+    arcs += '<circle cx="64" cy="64" r="'+R+'" fill="none" stroke="'+EL_COLOR[i]+'" stroke-width="13" '
+          + 'stroke-dasharray="'+Math.max(len-3,0.5)+' '+C+'" stroke-dashoffset="'+(-acc)+'" stroke-linecap="butt" opacity="0.92"/>';
+    acc += len;
+  });
+  const donut = '<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">'
+    + '<circle cx="64" cy="64" r="'+R+'" fill="none" stroke="#efe6d4" stroke-width="13"/>' + arcs
+    + '</svg><div class="center"><div><small>가장 강한 기운</small><b style="color:'+EL_COLOR[s.el.indexOf(Math.max.apply(null,s.el))]+'">'
+    + EL_K[s.el.indexOf(Math.max.apply(null,s.el))] + ' ' + EL_H[s.el.indexOf(Math.max.apply(null,s.el))] + '</b></div></div></div>';
+
+  let bars = '';
+  ['목','화','토','금','수'].forEach((nm,i)=>{
+    bars += '<div class="bar-row"><div class="nm"><i style="color:'+EL_COLOR[i]+'">'+EL_H[i]+'</i>'+nm+'</div>'
+      + '<div class="track"><div class="fill" style="width:'+Math.max(s.elPct[i],1.5)+'%;background:'+EL_COLOR[i]+';color:'+EL_COLOR[i]+'"></div></div>'
+      + '<div class="pct">'+s.elPct[i].toFixed(0)+'%</div></div>';
+  });
+
+  // 십신 카운트
+  const gcount = {};
+  Object.keys(GOD_INFO).forEach(k=> gcount[k]=0);
+  cols.forEach(c=>{ if(!c.data) return; gcount[c.data.godS]++; gcount[c.data.godB]++; });
+  let godChips = '';
+  Object.keys(gcount).sort((a,b)=> gcount[b]-gcount[a]).forEach(k=>{
+    godChips += '<span class="god-chip'+(gcount[k]?'':' zero')+'"><b>'+k+'</b><small>'+GOD_INFO[k].h+'</small>'
+      + (gcount[k]? '<span style="color:#8a5535">'+gcount[k]+'</span>' : '') + '</span>';
+  });
+
+  const strongEl = s.el.indexOf(Math.max.apply(null, s.el));
+  const needEl = s.needEl;
+
+  const html =
+    '<div class="card">'
+      + '<div class="metaline">'
+        + '<span class="tagpill">'+(s.inputCal==='lunar'?'음력 입력':'양력')+'</span>'
+        + '<b>'+dateLine+'</b><span>·</span><b>'+timeLine+'</b><span>·</span><b>'+(s.gender==='female'?'여':'남')+'</b>'
+      + '</div>'
+      + table
+      + '<p style="font-size:10.5px;color:var(--faint);margin:10px 2px 0;line-height:1.6">'
+        + '십신 · 위는 천간, 아래는 지지 기준<br>'
+        + '월 경계: ' + s.term.name + ' ' + s.term.m + '.' + s.term.d + ' ' + pad2(s.term.hh)+':'+pad2(s.term.mm) + ' 절입 기준'
+        + (s.unknown ? ' · 시주는 시간을 몰라 제외했습니다' : ' · ' + (s.jasi==='jo'?'조자시(23시) 기준':'야자시(자정) 기준'))
+      + '</p>'
+      + '<div class="row-actions"><button class="btn secondary" type="button" id="btn-copy">결과 요약 복사</button></div>'
+    + '</div>'
+
+    + '<div class="grid2">'
+    + '<div class="card dm-card">'
+      + '<div class="dm-head">'
+        + '<div>'
+          + '<div class="card-title"><span class="dot"></span>일간 · 나의 중심</div>'
+          + '<p class="card-sub">태어난 날의 천간,<br>사주의 주인공</p>'
+        + '</div>'
+        + '<div class="dm-art" aria-hidden="true">'
+          + '<svg viewBox="0 0 240 122" role="presentation">'
+            + '<defs>'
+              + '<linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eec4a2"/><stop offset="1" stop-color="#d2916a"/></linearGradient>'
+              + '<linearGradient id="farG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9a92" stop-opacity=".30"/><stop offset="1" stop-color="#8d9a92" stop-opacity=".04"/></linearGradient>'
+              + '<linearGradient id="nearG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5852" stop-opacity=".34"/><stop offset="1" stop-color="#4b5852" stop-opacity=".12"/></linearGradient>'
+            + '</defs>'
+            + '<circle cx="182" cy="26" r="26" fill="#dc9c74" opacity=".10"/>'
+            + '<circle cx="182" cy="26" r="14" fill="url(#sunG)" opacity=".70"/>'
+            + '<path d="M0 92C28 72 48 80 68 88C94 98 114 74 140 80C164 86 184 78 206 84C220 87 232 82 240 86L240 122L0 122Z" fill="url(#farG)"/>'
+            + '<path d="M6 96C26 82 44 86 62 91C80 96 96 84 118 87" stroke="#7d8b83" stroke-width=".9" fill="none" opacity=".35"/>'
+            + '<path d="M0 104C26 96 44 100 64 104C88 109 104 92 128 98C150 103 168 96 190 102C212 108 230 100 240 104L240 122L0 122Z" fill="url(#nearG)"/>'
+            + '<path d="M0 104C26 96 44 100 64 104C88 109 104 92 128 98C150 103 168 96 190 102C212 108 230 100 240 104" stroke="#3f4b46" stroke-width=".9" fill="none" opacity=".35"/>'
+            + '<g opacity=".42" fill="#3f4b46">'
+              + '<path d="M40 104l4-13 4 13z"/><path d="M37 98l7-2 7 2-7 2z"/>'
+              + '<path d="M206 102l3-9 3 9z"/>'
+            + '</g>'
+            + '<path d="M18 112h40M78 116h48M142 110h38M196 116h30" stroke="#46534e" stroke-width="1.2" stroke-linecap="round" opacity=".16"/>'
+            + '<path d="M112 106c7-4 14-4 21 0" stroke="#3f4b46" stroke-width="1.4" fill="none" opacity=".55"/>'
+            + '<path d="M122 106v-8" stroke="#3f4b46" stroke-width="1.4" opacity=".55"/>'
+            + '<path d="M127 100c2-3 5-3 7 0" stroke="#3f4b46" stroke-width="1.1" fill="none" opacity=".5"/>'
+            + '<path d="M106 108h10M128 108h9" stroke="#3f4b46" stroke-width=".8" opacity=".22"/>'
+            + '<path d="M150 46c4-5 8-5 11 0" stroke="#7d8b83" stroke-width="1.1" fill="none" opacity=".45"/>'
+            + '<path d="M161 39c3-4 6-4 9 0" stroke="#7d8b83" stroke-width="1.1" fill="none" opacity=".38"/>'
+          + '</svg>'
+        + '</div>'
+      + '</div>'
+      + '<div class="dm">'
+        + '<div class="dm-orb" style="color:'+EL_COLOR[dm.el]+'">'+dm.h+'</div>'
+        + '<div class="dm-body"><p class="dm-kicker">DAY MASTER</p>'
+          + '<h3 class="dm-name" style="color:'+EL_COLOR[dm.el]+'">'+dm.name+' <span style="font-size:12px;color:var(--faint)">'+EL_H[dm.el]+' · '+EL_K[dm.el]+'</span></h3>'
+          + '<p class="dm-tag">'+dm.tag+'</p></div>'
+      + '</div>'
+      + '<p class="dm-desc">'+dm.desc+'</p>'
+      + '<div class="kw">'+ dm.kw.map(k=>'<span>'+k+'</span>').join('') +'</div>'
+      + '<div class="mini-grid">'
+        + '<div class="mini"><h4>일과 재능</h4><p>'+dm.job+'</p></div>'
+        + '<div class="mini"><h4>재물</h4><p>'+dm.money+'</p></div>'
+        + '<div class="mini"><h4>사랑</h4><p>'+dm.love+'</p></div>'
+        + '<div class="mini" style="grid-column:1/-1;border-color:rgba(180,142,93,.30);background:linear-gradient(140deg,rgba(201,169,124,.16),rgba(194,101,74,.06))">'
+          + '<h4>이 사주의 결</h4><p>'+narrative(s)+'</p></div>'
+      + '</div>'
+      + '<p class="el-note" style="margin-top:12px"><b>주의</b> · '+dm.warn+'</p>'
+    + '</div>'
+
+    + '<div class="card">'
+      + '<div class="card-title"><span class="dot"></span>오행의 균형</div>'
+      + '<p class="card-sub">여덟 글자에 담긴 목·화·토·금·수</p>'
+      + '<div class="el-wrap">'+ donut + '<div class="bars">'+ bars +'</div></div>'
+      + '<p class="el-note"><b>'+EL_K[strongEl]+'('+EL_H[strongEl]+')'+iGa(strongEl)+'</b> 가장 강하고, <b>'+EL_K[needEl]+'('+EL_H[needEl]+')'+iGa(needEl)+'</b> 가장 얇습니다. '
+        + '부족한 '+EL_K[needEl]+'의 기운을 일상에서 채워 주면 흐름이 한결 부드러워집니다 — '
+        + EL_COLOR_NAME[needEl] + ' 계열, 숫자 ' + EL_NUMBER[needEl] + ', ' + EL_ITEM[needEl] + '.</p>'
+      + '<div class="divider"></div>'
+      + '<div class="strength"><div class="head"><span>일간의 힘</span><b>'+s.strength+' · '+s.strengthPct+'%</b></div>'
+        + '<div class="track"><div class="fill" style="width:'+s.strengthPct+'%"></div></div>'
+        + '<p>'+ (s.strength==='신강'
+            ? '내 기운이 충분히 강한 편입니다. 밀어붙이는 힘이 크지만, 남의 말을 듣는 여유가 균형을 만듭니다.'
+            : s.strength==='신약'
+            ? '주변의 도움과 환경에 힘을 얻는 편입니다. 혼자 감당하기보다 사람과 시스템을 활용할 때 성과가 커집니다.'
+            : '강함과 약함이 균형을 이룹니다. 상황에 따라 힘을 실었다 뺄 수 있는 유연한 사주입니다.')
+          + (s.deukryeong ? ' 월지의 기운이 일간을 받쳐 주고 있습니다.' : ' 월지의 기운이 일간을 직접 받쳐 주지는 않습니다.') + '</p>'
+      + '</div>'
+      + '<div class="divider"></div>'
+      + '<div class="card-title" style="margin-bottom:10px"><span class="dot" style="background:var(--alt)"></span>십신의 분포</div>'
+      + '<div class="gods">'+ godChips +'</div>'
+    + '</div></div>';
+
+  $('#out-saju').innerHTML = html;
+  const cp = $('#btn-copy');
+  if(cp) cp.addEventListener('click', ()=> copySummary(s));
+}
+
+function pillarText(p){
+  if(!p) return '—';
+  return STEM_H[p.s] + BR_H[p.b];
+}
+
+function copySummary(s){
+  const dm = DAY_MASTER[s.dayStem];
+  const p = s.pillars;
+  const txt = [
+    '🔮 내 사주팔자',
+    s.solar.y+'년 '+s.solar.m+'월 '+s.solar.d+'일 '+(s.unknown?'시간 모름':pad2(s.time.hh)+':'+pad2(s.time.mm))+' ('+(s.inputCal==='lunar'?'음력→양력':'양력')+') · '+(s.gender==='female'?'여':'남'),
+    '연주 '+pillarText(p.year)+' · 월주 '+pillarText(p.month)+' · 일주 '+pillarText(p.day)+' · 시주 '+pillarText(p.hour),
+    '일간 '+dm.name+'('+dm.h+') — '+dm.tag,
+    '오행 목'+s.el[0]+' 화'+s.el[1]+' 토'+s.el[2]+' 금'+s.el[3]+' 수'+s.el[4]+' (강한 기운 '+EL_K[s.el.indexOf(Math.max.apply(null,s.el))]+' / 보완 '+EL_K[s.needEl]+')',
+    '일간의 힘 '+s.strength+' '+s.strengthPct+'%',
+    '— 운명의 여덟 글자'
+  ].join('\n');
+  const done = ()=> toast('요약을 복사했어요');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=> fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
+  document.body.removeChild(ta);
+}
+
+/* =========================================================
+   5. 오늘의 운세
+   ========================================================= */
+function dayGanji(y,m,d){
+  const idx = (jdn(y,m,d) + 49) % 60;
+  return { s: idx % 10, b: idx % 12, idx: idx };
+}
+
+function todayFortune(s, now){
+  const y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+  const T = dayGanji(y,m,d);
+  const ds = s.dayStem, db = s.dayBranch;
+  const relS = tenGod(ds, T.s);
+  const relB = tenGod(ds, BR_MAIN[T.b]);
+  const tEl = STEM_EL[T.s];
+
+  let score = 60 + REL_SCORE[relS] + REL_SCORE[relB]*0.5;
+
+  // 오늘의 오행이 내게 필요한지 / 넘치는지
+  if(tEl === s.needEl) score += 7;
+  if(tEl === s.el.indexOf(Math.max.apply(null, s.el))) score -= 4;
+
+  // 일지 관계 (육합/충)
+  let brNote = '', brAdj = 0;
+  const pair = [db, T.b].sort((a,b)=>a-b).join('-');
+  const YUK = ['0-1','2-11','3-10','4-9','5-8','6-7'];
+  const CHUNG = ['0-6','1-7','2-8','3-9','4-10','5-11'];
+  if(YUK.indexOf(pair) >= 0){ brAdj += 5; brNote = '오늘 일지가 내 일지와 육합을 이뤄 관계의 흐름이 부드럽습니다.'; }
+  if(CHUNG.indexOf(pair) >= 0){ brAdj -= 6; brNote = '오늘 일지가 내 일지와 충을 이뤄 일정에 변수가 생기기 쉽습니다.'; }
+  score += brAdj;
+
+  score = Math.max(32, Math.min(97, Math.round(score)));
+
+  const spouseGod = s.gender === 'female' ? ['정관','편관'] : ['정재','편재'];
+  let money = 58 + (['편재','정재'].indexOf(relS)>=0?20:0) + (['식신','상관'].indexOf(relS)>=0?8:0) + (relS==='겁재'?-14:0) + brAdj;
+  let love  = 58 + (spouseGod.indexOf(relS)>=0?16:0) + (spouseGod.indexOf(relB)>=0?12:0) + (relS==='상관'?-6:0) + brAdj;
+  let vital = 58 + (['정인','편인'].indexOf(relS)>=0?12:0) + (['편관','상관'].indexOf(relB)>=0?-8:0) + (tEl===s.needEl?8:0);
+  const clamp = v=> Math.max(35, Math.min(98, Math.round(v)));
+  money = clamp(money); love = clamp(love); vital = clamp(vital);
+
+  const grade = score>=88?'최상의 하루':score>=75?'좋은 흐름':score>=62?'무난한 하루':score>=50?'조심스러운 하루':'쉬어가는 하루';
+
+  let caution = CAUTION[relS] || '과한 확신, 늦은 밤의 충동 지출';
+  if(CHUNG.indexOf(pair) >= 0) caution = CAUTION['충'];
+
+  return {
+    date: { y:y, m:m, d:d, wd:['일','월','화','수','목','금','토'][now.getDay()] },
+    ganji: T, relS: relS, relB: relB, tEl: tEl,
+    score: score, grade: grade, money: money, love: love, vital: vital,
+    line: REL_LINE[relS], brNote: brNote, caution: caution
+  };
+}
+
+function renderToday(s){
+  const now = new Date();
+  const f = todayFortune(s, now);
+  const dm = DAY_MASTER[s.dayStem];
+  const R = 54, C = 2*Math.PI*R;
+  const dash = C * f.score/100;
+
+  const subHtml = [
+    {n:'재물운', v:f.money}, {n:'애정운', v:f.love}, {n:'활력', v:f.vital}
+  ].map(x=> '<div class="sub"><div class="n">'+x.n+'</div><div class="v">'+x.v+'<i>점</i></div></div>').join('');
+
+  const html =
+    '<div class="today-grid">'
+    + '<div class="card">'
+      + '<div class="today-head">'
+        + '<div class="today-date">'+f.date.y+'년 '+f.date.m+'월 '+f.date.d+'일 <span style="color:var(--faint);font-size:12px">'+f.date.wd+'요일</span></div>'
+        + '<span class="tagpill lav">'+dm.name+' · '+(s.gender==='female'?'여':'남')+'</span>'
+      + '</div>'
+      + '<div class="today-ganji">'
+        + '<div class="hj" style="color:'+EL_COLOR[STEM_EL[f.ganji.s]]+'">'+STEM_H[f.ganji.s]+'</div>'
+        + '<div class="hj" style="color:'+EL_COLOR[BR_EL[f.ganji.b]]+'">'+BR_H[f.ganji.b]+'</div>'
+        + '<div class="tx"><b>오늘의 일진 · '+STEM_K[f.ganji.s]+BR_K[f.ganji.b]+'일</b>'
+        + EL_K[STEM_EL[f.ganji.s]]+' 기운의 날 · 나에게는 <span style="color:#8a5535;font-weight:700">'+f.relS+'</span>의 관계</div>'
+      + '</div>'
+      + '<div class="divider"></div>'
+      + '<div class="score-wrap">'
+        + '<div class="gauge"><svg width="132" height="132" viewBox="0 0 132 132">'
+          + '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="#efe6d4" stroke-width="10"/>'
+          + '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'"/>'
+          + '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a58a63"/><stop offset="55%" stop-color="#c08a55"/><stop offset="100%" stop-color="#b8603f"/></linearGradient></defs>'
+        + '</svg><div class="in"><div><b>'+f.score+'</b><small>오늘의 총운</small></div></div></div>'
+        + '<div class="score-txt"><h3 class="grade">'+f.grade+'</h3><p>'+f.line+'</p></div>'
+      + '</div>'
+      + '<div class="sub-scores">'+subHtml+'</div>'
+    + '</div>'
+
+    + '<div class="card">'
+      + '<div class="card-title"><span class="dot"></span>오늘의 포인트</div>'
+      + '<p class="card-sub">일진과 내 사주가 만나는 지점</p>'
+      + '<ul class="advice-list">'
+        + '<li><span class="b"></span><span>'+(f.brNote || '오늘은 내 일지와 특별한 합·충이 없어 담담하게 흘러가는 날입니다.')+'</span></li>'
+        + '<li><span class="b" style="background:#c74b3a"></span><span><b style="color:#a33a2c">주의</b> · '+f.caution+'</span></li>'
+        + '<li><span class="b" style="background:#375a9e"></span><span>오늘은 <b>'+EL_K[f.tEl]+'('+EL_H[f.tEl]+')</b>의 기운이 들어오는 날. '
+          + (f.tEl===s.needEl ? '내게 부족했던 기운이라 평소보다 일이 잘 풀립니다.' : f.tEl===s.el.indexOf(Math.max.apply(null,s.el)) ? '이미 넘치는 기운이라 힘이 과해지기 쉽습니다. 속도를 조금 늦추세요.' : '무난하게 흐르는 기운입니다.') + '</span></li>'
+      + '</ul>'
+    + '</div>'
+
+    + '<div class="card">'
+      + '<div class="card-title"><span class="dot"></span>오늘의 행운</div>'
+      + '<p class="card-sub">부족한 '+EL_K[s.needEl]+'의 기운을 채우는 것들</p>'
+      + '<div class="lucky">'
+        + '<div class="it"><div class="n">행운의 컬러</div><div class="v">'+EL_COLOR_NAME[s.needEl]+'</div><div class="swatch" style="background:'+EL_COLOR[s.needEl]+';color:'+EL_COLOR[s.needEl]+'"></div></div>'
+        + '<div class="it"><div class="n">행운의 숫자</div><div class="v" style="font-family:var(--sans);font-size:16px;letter-spacing:-.01em">'+EL_NUMBER[s.needEl]+'</div></div>'
+        + '<div class="it"><div class="n">행운의 아이템</div><div class="v">'+EL_ITEM[s.needEl]+'</div></div>'
+      + '</div>'
+    + '</div>'
+    + '</div>';
+
+  $('#out-today').innerHTML = html;
+}
+
+function emptyToday(){
+  $('#out-today').innerHTML = '<div class="card"><div class="empty"><span class="ico">✨</span>'
+    + '<p>오늘의 운세는 내 사주를 먼저 알아야<br>일진과 비교해 읽을 수 있어요.</p>'
+    + '<button class="btn primary" type="button" data-goto="saju">내 사주 먼저 보기</button></div></div>';
+  hookGoto();
+}
+function emptyGunghap(){
+  $('#out-gh').innerHTML = '';
+}
+function hookGoto(){
+  $$('[data-goto]').forEach(b=> b.addEventListener('click', ()=> switchTab(b.getAttribute('data-goto'))));
+}
+
+/* =========================================================
+   6. 궁합
+   ========================================================= */
+const STEM_HAP = [[0,5],[1,6],[2,7],[3,8],[4,9]];
+const STEM_CHUNG = [[0,6],[1,7],[2,8],[3,9]];
+const BR_HAP = ['0-1','2-11','3-10','4-9','5-8','6-7'];
+const BR_CHUNG = ['0-6','1-7','2-8','3-9','4-10','5-11'];
+const BR_SAM = [[8,0,4],[11,2,6],[2,6,10],[5,9,1]];
+
+function hasPair(arr, a, b){ return arr.some(p=> (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a) || (Array.isArray(p)&&p.length===2&&((p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a)))); }
+
+function compat(a, b){
+  const aS = a.dayStem, bS = b.dayStem, aB = a.dayBranch, bB = b.dayBranch;
+  let score = 52;
+  const notes = [];
+
+  // 천간 관계
+  const pairS = [Math.min(aS,bS), Math.max(aS,bS)].join('-');
+  const hapS = STEM_HAP.some(p=> p[0]===Math.min(aS,bS) && p[1]===Math.max(aS,bS));
+  const chungS = STEM_CHUNG.some(p=> p[0]===Math.min(aS,bS) && p[1]===Math.max(aS,bS));
+  let relname = '', relkind = 'neutral';
+  if(hapS){ score += 17; relname='천간합'; relkind='good';
+    notes.push('두 일간이 <b>천간합(合)</b>을 이뤄 서로에게 자연스럽게 끌리는 조합입니다. 함께 있으면 설명하지 않아도 통하는 부분이 있습니다.'); }
+  else if(chungS){ score -= 14; relname='천간충'; relkind='bad';
+    notes.push('두 일간이 <b>천간충(沖)</b>입니다. 부딪히면 크게 튀지만 그만큼 서로를 자극합니다. 말의 속도를 조절하는 것이 핵심입니다.'); }
+  else {
+    const ea = STEM_EL[aS], eb = STEM_EL[bS];
+    if(ea === eb){ score += 5; relname='같은 오행'; relkind='neutral';
+      notes.push('두 사람의 일간이 <b>같은 '+EL_K[ea]+'</b>입니다. 닮은 결이라 편하지만, 같은 약점이 함께 커질 수 있습니다.'); }
+    else if(EL_GEN[ea] === eb || EL_GEN[eb] === ea){ score += 10; relname='상생'; relkind='good';
+      notes.push('두 일간이 <b>상생(相生)</b> 관계입니다. 한쪽이 다른 쪽을 살려 주는 흐름이라 함께할수록 기운이 붙습니다.'); }
+    else { score -= 5; relname='상극'; relkind='bad';
+      notes.push('두 일간이 <b>상극(相剋)</b> 관계입니다. 끌리지만 부딪히는 지점이 분명합니다. 규칙을 정해 두면 오히려 오래갑니다.'); }
+  }
+
+  // 일지 관계
+  const bp = [Math.min(aB,bB), Math.max(aB,bB)].join('-');
+  let brLabel = '';
+  if(BR_HAP.indexOf(bp) >= 0){ score += 12; brLabel='일지 육합';
+    notes.push('태어난 날의 지지가 <b>육합(六合)</b>입니다. 생활 리듬과 정서가 잘 맞아 편안한 관계가 됩니다.'); }
+  else if(BR_CHUNG.indexOf(bp) >= 0){ score -= 12; brLabel='일지 충';
+    notes.push('태어난 날의 지지가 <b>충(沖)</b>입니다. 생활 방식이 달라 마찰이 생기기 쉽지만, 서로의 영역을 인정하면 보완이 됩니다.'); }
+  else if(BR_SAM.some(g=> g.indexOf(aB)>=0 && g.indexOf(bB)>=0)){ score += 8; brLabel='일지 삼합';
+    notes.push('두 사람의 일지가 <b>삼합(三合)</b>의 일부를 이룹니다. 목표를 함께할 때 강한 시너지가 납니다.'); }
+
+  // 오행 보완
+  const aNeed = a.needEl, bNeed = b.needEl;
+  const aStrong = a.el.indexOf(Math.max.apply(null, a.el));
+  const bStrong = b.el.indexOf(Math.max.apply(null, b.el));
+  let comp = 0;
+  if(bStrong === aNeed || b.el[bStrong] >= 2){ if(bStrong === aNeed){ comp += 8; score += 8;
+    notes.push(a.name ? '' : ''); } }
+  const fillA = (bStrong === aNeed);
+  const fillB = (aStrong === bNeed);
+  if(fillA) notes.push('상대의 강한 <b>'+EL_K[bStrong]+'</b> 기운이 나에게 부족한 부분을 채워 줍니다. 함께 있으면 이상하게 마음이 놓입니다.');
+  if(fillB) notes.push('나의 강한 <b>'+EL_K[aStrong]+'</b> 기운이 상대에게 안정을 줍니다. 내가 기대는 사람이 아니라 기둥이 되어 주는 관계입니다.');
+  if(fillA && fillB) score += 8;
+  if(!fillA && !fillB) notes.push('서로의 부족한 오행을 딱 맞게 채워 주지는 못합니다. 대신 각자 자기 자리에서 채우는 습관이 필요합니다.');
+
+  score = Math.max(28, Math.min(97, Math.round(score)));
+  const grade = score>=85?'찰떡궁합':score>=72?'잘 맞는 인연':score>=60?'좋은 결':score>=46?'다른 결, 맞춰가는 재미':'노력이 필요한 인연';
+  const line = score>=85 ? '태어난 글자들이 서로를 밀어 주는 드문 조합입니다.'
+    : score>=72 ? '편안함과 설렘이 함께 있는 조합입니다.'
+    : score>=60 ? '무난하게 오래 갈 수 있는 조합입니다.'
+    : score>=46 ? '다른 점이 많지만 그만큼 배울 것이 많은 조합입니다.'
+    : '맞지 않는 부분이 뚜렷합니다. 서로의 속도를 존중하는 것이 먼저입니다.';
+
+  return { score:score, grade:grade, line:line, relname:relname, relkind:relkind, brLabel:brLabel, notes:notes.filter(Boolean) };
+}
+
+function personCard(p, side){
+  const dm = DAY_MASTER[p.dayStem];
+  return '<div class="cmp">'
+    + '<div class="side"><div class="hj" style="color:'+EL_COLOR[STEM_EL[p.dayStem]]+'">'+dm.h+'</div>'
+    + '<div class="ko">'+dm.name+'</div>'
+    + '<div style="font-size:10.5px;color:var(--faint);margin-top:4px">'+p.solar.y+'.'+pad2(p.solar.m)+'.'+pad2(p.solar.d)+'</div></div>'
+    + '<div class="mid">'+(side==='a'?'나':'상대')+'</div>'
+    + '<div class="side"></div>'
+  + '</div>';
+}
+
+function renderGunghap(a, b){
+  const c = compat(a, b);
+  const dmA = DAY_MASTER[a.dayStem], dmB = DAY_MASTER[b.dayStem];
+  const R = 54, C = 2*Math.PI*R, dash = C * c.score/100;
+
+  let bars = '';
+  [a,b].forEach((p,i)=>{
+    let row = '<div class="pl"><span>'+(i===0?'나':'상대')+'의 오행</span><span style="color:var(--faint)">'+DAY_MASTER[p.dayStem].name+'</span></div>'
+      + '<div class="bars" style="gap:6px">';
+    [0,1,2,3,4].forEach(e=>{
+      row += '<div class="bar-row"><div class="nm" style="font-size:10.5px"><i style="color:'+EL_COLOR[e]+'">'+EL_H[e]+'</i>'+EL_K[e]+'</div>'
+        + '<div class="track" style="height:6px"><div class="fill" style="width:'+Math.max(p.elPct[e],1.5)+'%;background:'+EL_COLOR[e]+';color:'+EL_COLOR[e]+'"></div></div>'
+        + '<div class="pct" style="font-size:10px">'+p.elPct[e].toFixed(0)+'</div></div>';
+    });
+    row += '</div>';
+    bars += '<div>'+row+'</div>';
+  });
+
+  const html =
+    '<div class="gh-grid">'
+    + '<div class="card">'
+      + '<div class="card-title"><span class="dot"></span>우리의 궁합</div>'
+      + '<p class="card-sub">두 사람의 일간과 오행을 겹쳐 봅니다</p>'
+      + '<div class="score-wrap">'
+        + '<div class="gauge"><svg width="132" height="132" viewBox="0 0 132 132">'
+          + '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="#efe6d4" stroke-width="10"/>'
+          + '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="url(#gg2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'"/>'
+          + '<defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a58a63"/><stop offset="55%" stop-color="#c08a55"/><stop offset="100%" stop-color="#b8603f"/></linearGradient></defs>'
+        + '</svg><div class="in"><div><b>'+c.score+'</b><small>궁합 지수</small></div></div></div>'
+        + '<div class="score-txt"><h3 class="grade">'+c.grade+'</h3><p>'+c.line+'</p>'
+          + (c.relname?'<div style="margin-top:8px"><span class="rel-badge'+(c.relkind==='bad'?' bad':'')+'">일간 '+c.relname+'</span>'
+            + (c.brLabel?' <span class="rel-badge">'+c.brLabel+'</span>':'') + '</div>':'') + '</div>'
+      + '</div>'
+      + '<div class="divider"></div>'
+      + '<div class="duo">'
+        + '<div style="text-align:center"><div class="hj" style="font-family:var(--hanja);font-size:32px;line-height:1.1;color:'+EL_COLOR[STEM_EL[a.dayStem]]+'">'+dmA.h+'</div>'
+          + '<div style="font-size:11px;color:var(--dim)">'+dmA.name+' · '+(a.gender==='female'?'여':'남')+'</div></div>'
+        + '<div style="text-align:center;color:#8a5535;font-size:11px;font-weight:700">'+(c.relname||'')+'</div>'
+        + '<div style="text-align:center"><div class="hj" style="font-family:var(--hanja);font-size:32px;line-height:1.1;color:'+EL_COLOR[STEM_EL[b.dayStem]]+'">'+dmB.h+'</div>'
+          + '<div style="font-size:11px;color:var(--dim)">'+dmB.name+' · '+(b.gender==='female'?'여':'남')+'</div></div>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="card"><div class="card-title"><span class="dot"></span>관계 읽기</div>'
+      + '<p class="card-sub">강점과 주의할 지점</p>'
+      + '<ul class="advice-list">'+ c.notes.map(n=> '<li><span class="b"></span><span>'+n+'</span></li>').join('') +'</ul>'
+    + '</div>'
+
+    + '<div class="card span-2"><div class="card-title"><span class="dot"></span>오행 비교</div>'
+      + '<p class="card-sub">서로에게 무엇을 채워 주는지</p>'
+      + '<div class="pair-bars">'+bars+'</div>'
+      + '<p class="el-note"><b>나</b>에게 부족한 '+EL_K[a.needEl]+', <b>상대</b>에게 부족한 '+EL_K[b.needEl]+'. '
+        + '강한 오행을 나누는 것만으로도 궁합의 절반이 만들어집니다 — 서로의 부족한 자리를 채워 주는 쪽이 오래 편안합니다.</p>'
+    + '</div>'
+    + '</div>';
+
+  $('#out-gh').innerHTML = html;
+}
+
+/* =========================================================
+   7. 폼/탭
+   ========================================================= */
+const now = new Date();
+const YEAR_MIN = 1940, YEAR_MAX = 2040;
+
+function fillSelect(sel, from, to, fmt, def){
+  let html = '';
+  for(let i=from;i<=to;i++) html += '<option value="'+i+'">'+ (fmt? fmt(i) : i) +'</option>';
+  sel.innerHTML = html;
+  if(def !== undefined) sel.value = def;
+}
+const HOUR_LABEL = h=> pad2(h)+'시';
+
+function initSelects(){
+  ['f','g'].forEach(pre=>{
+    const isFirst = pre === 'f';
+    fillSelect(document.getElementById(pre+'-year'), YEAR_MIN, YEAR_MAX, y=> y+'년', isFirst?1995:1996);
+    fillSelect(document.getElementById(pre+'-month'), 1, 12, m=> m+'월', isFirst?3:8);
+    fillSelect(document.getElementById(pre+'-day'), 1, 30, d=> d+'일', isFirst?21:14);
+    fillSelect(document.getElementById(pre+'-hour'), 0, 23, HOUR_LABEL, isFirst?7:12);
+    fillSelect(document.getElementById(pre+'-minute'), 0, 59, m=> pad2(m)+'분', isFirst?30:0);
+  });
+}
+
+function daysInSolarMonth(y, m){ return new Date(y, m, 0).getDate(); }
+
+function refreshDays(pre){
+  const cal = pre === 'f' ? state.cal : state.cal2;
+  const y = +document.getElementById(pre+'-year').value;
+  const m = +document.getElementById(pre+'-month').value;
+  const leap = pre === 'f' ? document.getElementById('f-leap').checked : document.getElementById('g-leap').checked;
+  const cur = +document.getElementById(pre+'-day').value || 1;
+  let max;
+  if(cal === 'lunar') max = lunarMonthLength(y, m, leap);
+  else max = daysInSolarMonth(y, m);
+  const sel = document.getElementById(pre+'-day');
+  let html = '';
+  for(let i=1;i<=max;i++) html += '<option value="'+i+'">'+i+'일</option>';
+  sel.innerHTML = html;
+  sel.value = Math.min(cur, max);
+}
+
+const state = {
+  cal: 'solar', gender: 'male',
+  cal2: 'solar', gender2: 'male',
+  me: null, other: null
+};
+
+function readForm(pre, errEl){
+  const cal = pre === 'f' ? state.cal : state.cal2;
+  const y = +document.getElementById(pre+'-year').value;
+  const m = +document.getElementById(pre+'-month').value;
+  const d = +document.getElementById(pre+'-day').value;
+  const leap = document.getElementById(pre+'-leap').checked;
+  const unknown = document.getElementById(pre+'-unknown').checked;
+  const hh = +document.getElementById(pre+'-hour').value;
+  const mm = +document.getElementById(pre+'-minute').value;
+  const jasi = document.getElementById(pre+'-jasi').value;
+
+  if(cal === 'solar'){
+    if(d > daysInSolarMonth(y,m)){ errEl.textContent = '그 달에는 '+daysInSolarMonth(y,m)+'일까지만 있습니다.'; errEl.classList.add('show'); return null; }
+  } else {
+    const len = lunarMonthLength(y, m, leap);
+    if(d > len){ errEl.textContent = '음력 '+(leap?'윤':'')+m+'월은 '+len+'일까지입니다.'; errEl.classList.add('show'); return null; }
+  }
+  errEl.classList.remove('show');
+  return { cal:cal, y:y, m:m, d:d, leap:leap, hh:hh, mm:mm, unknown:unknown, jasi:jasi,
+           gender: pre==='f' ? state.gender : state.gender2, inputCal: cal };
+}
+
+function computeFromForm(pre, errEl){
+  const inp = readForm(pre, errEl);
+  if(!inp) return null;
+  const s = computeSaju(inp);
+  if(s.error){ errEl.textContent = s.error; errEl.classList.add('show'); return null; }
+  s.gender = inp.gender;
+  s.inputCal = inp.inputCal;
+  return s;
+}
+
+/* localStorage */
+const LS_KEY = 'saju-mystic-v1';
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      cal: state.cal, gender: state.gender,
+      y: +$('#f-year').value, m: +$('#f-month').value, d: +$('#f-day').value,
+      leap: $('#f-leap').checked, hh: +$('#f-hour').value, mm: +$('#f-minute').value,
+      unknown: $('#f-unknown').checked, jasi: $('#f-jasi').value,
+      cal2: state.cal2, gender2: state.gender2,
+      y2: +$('#g-year').value, m2: +$('#g-month').value, d2: +$('#g-day').value,
+      leap2: $('#g-leap').checked, hh2: +$('#g-hour').value, mm2: +$('#g-minute').value,
+      unknown2: $('#g-unknown').checked, jasi2: $('#g-jasi').value
+    }));
+  }catch(e){}
+}
+function loadState(){
+  let raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){}
+  if(!raw) return false;
+  try{
+    const v = JSON.parse(raw);
+    state.cal = v.cal || 'solar'; state.gender = v.gender || 'male';
+    state.cal2 = v.cal2 || 'solar'; state.gender2 = v.gender2 || 'male';
+    if(v.y){ $('#f-year').value = v.y; $('#f-month').value = v.m; refreshDays('f'); $('#f-day').value = v.d; }
+    if(v.y2){ $('#g-year').value = v.y2; $('#g-month').value = v.m2; refreshDays('g'); $('#g-day').value = v.d2; }
+    $('#f-leap').checked = !!v.leap; $('#g-leap').checked = !!v.leap2;
+    $('#f-hour').value = v.hh != null ? v.hh : 7; $('#f-minute').value = v.mm != null ? v.mm : 30;
+    $('#g-hour').value = v.hh2 != null ? v.hh2 : 12; $('#g-minute').value = v.mm2 != null ? v.mm2 : 0;
+    $('#f-unknown').checked = !!v.unknown; $('#g-unknown').checked = !!v.unknown2;
+    $('#f-jasi').value = v.jasi || 'ya'; $('#g-jasi').value = v.jasi2 || 'ya';
+    syncSegAll();
+    syncConditional();
+    return true;
+  }catch(e){ return false; }
+}
+
+function syncSegAll(){
+  $$('.seg').forEach(seg=>{
+    const name = seg.getAttribute('data-seg');
+    const cur = name === 'cal' ? state.cal : name === 'cal2' ? state.cal2 : name === 'gender' ? state.gender : state.gender2;
+    seg.querySelectorAll('button').forEach(b=>{
+      const on = b.getAttribute('data-val') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true':'false');
+    });
+  });
+}
+function syncConditional(){
+  const isLunar = state.cal === 'lunar';
+  $('#leap-wrap').classList.toggle('show', isLunar);
+  $('#leap-wrap2').classList.toggle('show', state.cal2 === 'lunar');
+  $$('.fields').forEach(f=>{ if(!f.querySelector('.check-field')) return; f.classList.toggle('with-leap', !!f.querySelector('.check-field.show')); });
+  $('#time-fields').style.display = $('#f-unknown').checked ? 'none' : '';
+  $('#time-fields2').style.display = $('#g-unknown').checked ? 'none' : '';
+}
+
+function switchTab(name){
+  $$('.tab').forEach(t=>{
+    const on = t.getAttribute('data-tab') === name;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on?'true':'false');
+  });
+  $$('.panel').forEach(p=> p.classList.toggle('on', p.id === 'panel-'+name));
+  if(name === 'today'){ if(state.me) renderToday(state.me); else emptyToday(); }
+  if(name === 'gunghap') refreshMeSlot();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function refreshMeSlot(){
+  if(!state.me){
+    $('#me-summary').textContent = '아직 사주를 보지 않았어요. [내 사주팔자] 탭에서 먼저 입력해 주세요.';
+    $('#me-slot').innerHTML = '<button class="btn secondary" type="button" data-goto="saju">내 사주 입력하러 가기</button>';
+    hookGoto();
+    return;
+  }
+  const s = state.me;
+  $('#me-summary').innerHTML = '<b style="color:var(--ink)">'+s.solar.y+'.'+pad2(s.solar.m)+'.'+pad2(s.solar.d)+' '
+    + (s.unknown?'시간 모름':pad2(s.time.hh)+':'+pad2(s.time.mm)) + '</b> · '+(s.gender==='female'?'여':'남')
+    + ' · '+DAY_MASTER[s.dayStem].name+'('+DAY_MASTER[s.dayStem].h+')';
+  $('#me-slot').innerHTML = '';
+  const my = $('#me-summary');
+  const btn = document.createElement('div');
+  btn.style.marginTop = '10px';
+  btn.innerHTML = '<button class="btn secondary" type="button" data-goto="saju">내 사주 다시 보기</button>';
+  $('#me-slot').appendChild(btn);
+  hookGoto();
+}
+
+/* =========================================================
+   8. 이벤트
+   ========================================================= */
+initSelects();
+syncSegAll();
+syncConditional();
+hookGoto();
+
+$$('.seg').forEach(seg=>{
+  seg.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const name = seg.getAttribute('data-seg');
+    const val = b.getAttribute('data-val');
+    if(name === 'cal'){ state.cal = val; refreshDays('f'); }
+    if(name === 'cal2'){ state.cal2 = val; refreshDays('g'); }
+    if(name === 'gender') state.gender = val;
+    if(name === 'gender2') state.gender2 = val;
+    syncSegAll(); syncConditional();
+  });
+});
+
+['f','g'].forEach(pre=>{
+  const id = s=> document.getElementById(pre+'-'+s);
+  id('year').addEventListener('change', ()=> refreshDays(pre));
+  id('month').addEventListener('change', ()=> refreshDays(pre));
+  id('leap').addEventListener('change', ()=> refreshDays(pre));
+  id('unknown').addEventListener('change', ()=>{ syncConditional(); });
+});
+
+$('#form-saju').addEventListener('submit', e=>{
+  e.preventDefault();
+  const s = computeFromForm('f', $('#err-saju'));
+  if(!s) return;
+  state.me = s;
+  renderSaju(s);
+  saveState();
+  const out = $('#out-saju');
+  if(out) out.scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+$('#form-gh').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!state.me){ switchTab('saju'); toast('내 사주를 먼저 입력해 주세요'); return; }
+  const s = computeFromForm('g', $('#err-gh'));
+  if(!s) return;
+  state.other = s;
+  renderGunghap(state.me, s);
+  saveState();
+});
+
+$$('.tab').forEach(t=> t.addEventListener('click', ()=> switchTab(t.getAttribute('data-tab'))));
+
+const tabsBar = $('.tabs');
+function syncTabsBar(){ if(tabsBar) tabsBar.classList.toggle('stuck', window.scrollY > 6); }
+window.addEventListener('scroll', syncTabsBar, { passive:true });
+syncTabsBar();
+
+const PRESETS = {
+  a: { cal:'solar', y:1995, m:3, d:21, hh:7, mm:30, unknown:false, gender:'female' },
+  b: { cal:'solar', y:1988, m:11, d:2, hh:14, mm:20, unknown:false, gender:'male' },
+  c: { cal:'solar', y:2001, m:7, d:7, hh:12, mm:0, unknown:true, gender:'female' }
+};
+$$('[data-preset]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const p = PRESETS[b.getAttribute('data-preset')];
+    state.cal = p.cal; state.gender = p.gender;
+    $('#f-year').value = p.y; $('#f-month').value = p.m;
+    refreshDays('f'); $('#f-day').value = p.d;
+    $('#f-hour').value = p.hh; $('#f-minute').value = p.mm;
+    $('#f-unknown').checked = p.unknown;
+    syncSegAll(); syncConditional();
+    $('#form-saju').dispatchEvent(new Event('submit'));
+  });
+});
+
+/* 복원 */
+if(loadState()){
+  const s = computeSaju(readForm('f', $('#err-saju')) || {cal:'solar',y:1995,m:3,d:21,hh:7,mm:30,unknown:false,jasi:'ya'});
+  if(s && s.ok){ s.gender = state.gender; s.inputCal = state.cal; state.me = s; renderSaju(s); }
+}
+
+window.SAJU = {
+  computeSaju: computeSaju, tenGod: tenGod, jdn: jdn, dayGanji: dayGanji,
+  term: term, lunarToSolar: lunarToSolar, lunarMonthLength: lunarMonthLength,
+  solarToLunar: solarToLunar, todayFortune: todayFortune, compat: compat,
+  EL_K: EL_K, STEM_H: STEM_H, BR_H: BR_H, STEM_K: STEM_K, BR_K: BR_K,
+  state: state
+};
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
