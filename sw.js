@@ -1,5 +1,5 @@
 /* Service worker for 사주풀이 — offline-first shell */
-const CACHE = 'saju-pwa-v1';
+const CACHE = 'saju-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
