@@ -2243,13 +2243,6 @@ $$('[data-preset]').forEach(b=>{
   });
 });
 
-/* 복원 */
-if(loadState()){
-  const s = computeSaju(readForm('f', $('#err-saju')) || {cal:'solar',y:1995,m:3,d:21,hh:7,mm:30,unknown:false,jasi:'ya'});
-  if(s && s.ok){ s.gender = state.gender; s.inputCal = state.cal; state.me = s; renderSaju(s); }
-}
-
-
 /* =========================================================
    9. 평생 종합운세 — 22개 항목
    ========================================================= */
@@ -3432,6 +3425,13 @@ window.SAJU_LIFE = {
   daewoonOf, sewoonOf, samjaeOf, scoreOf, lifetimeTop, lifetimeBody,
   monthPillarFor
 };
+
+/* 복원 */
+if(loadState()){
+  const s = computeSaju(readForm('f', $('#err-saju')) || {cal:'solar',y:1995,m:3,d:21,hh:7,mm:30,unknown:false,jasi:'ya'});
+  if(s && s.ok){ s.gender = state.gender; s.inputCal = state.cal; state.me = s; renderSaju(s); }
+}
+
 
 window.SAJU = {
   computeSaju: computeSaju, tenGod: tenGod, jdn: jdn, dayGanji: dayGanji,
